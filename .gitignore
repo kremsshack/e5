@@ -1,0 +1,9 @@
+# Ne jamais publier
+_reference/
+docs-prives/
+_qa/
+node_modules/
+# Outils et notes locales
+.claude/
+PROMPT_CLAUDE_CODE_Portfolio_E5.md
+tools/qa/node_modules/
