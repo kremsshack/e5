@@ -1,11 +1,11 @@
 # À compléter
 
-> Fichier généré par `node build.mjs` le 15/12/2026 16:31:16. Ne pas modifier à la main : corrige le contenu dans `/content`, puis relance le build.
+> Fichier généré par `node build.mjs` le 15/12/2026 16:35:50. Ne pas modifier à la main : corrige le contenu dans `/content`, puis relance le build.
 
 | Élément | Nombre |
 |---|---|
 | Placeholders `[À COMPLÉTER]` / `[À RÉDIGER]` | 69 |
-| Faits à confirmer | 23 |
+| Faits à confirmer | 22 |
 | Preuves manquantes (captures, schémas) | 24 |
 | Documents manquants | 5 |
 | Alertes de couverture des compétences | 0 |
@@ -184,12 +184,6 @@
 - [ ] src/img/projects/ifide-dfs.webp : Espace de noms et réplication DFS.
 - [ ] src/img/projects/ifide-smb-chiffre.webp : Partage SMB avec EncryptData=True.
 - [ ] src/img/projects/ifide-acl-ntfs.webp : ACL NTFS d'un dossier de groupe.
-
-## `content/realisations/portfolio.json`
-
-**Faits à confirmer**
-
-- [ ] `livrables` : Créer le dépôt kremsshack/portfolio-e5 (ou kremsshack.github.io) puis confirmer l'URL.
 
 ## `content/realisations/stage-cote-a-cote.json`
 

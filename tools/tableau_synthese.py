@@ -59,7 +59,7 @@ def main() -> None:
     wb = openpyxl.load_workbook(DST)
     ws = wb.active
     ws["G1"].value = "SESSION 2027"
-    ws["A5"].value = "Adresse URL du portfolio : https://kremsshack.github.io/portfolio-e5/ (à confirmer)"
+    ws["A5"].value = "Adresse URL du portfolio : https://kremsshack.github.io/e5/ (à confirmer)"
     # Les lignes vides du modèle n'ont pas le style des lignes remplies : on recopie le style
     # des cellules de la ligne 9 (même tableau) et la hauteur des lignes remplies (120).
     ref_height = ws.row_dimensions[9].height

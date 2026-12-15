@@ -6,7 +6,11 @@
   "resume": "Le site que vous consultez : le contenu vit dans des fichiers JSON, un générateur Node.js sans dépendance produit des pages HTML qui fonctionnent même depuis une clé USB.",
   "categorie": "formation",
   "cadre": "Dossier numérique de l'épreuve E5",
-  "periode": { "debut": "09/2025", "fin": "2027", "statut": "en_cours" },
+  "periode": {
+    "debut": "09/2025",
+    "fin": "2027",
+    "statut": "en_cours"
+  },
   "contexte": "Le portfolio est la pièce centrale de l'épreuve E5. S'il est inaccessible le jour de l'épreuve, la pénalité est de 10 points.",
   "besoin": "Le jury doit atteindre n'importe quelle réalisation ou preuve en deux clics, en ligne comme hors ligne, et chaque information affichée doit pouvoir être défendue à l'oral.",
   "objectifs": [
@@ -16,7 +20,11 @@
     "Respecter l'accessibilité : clavier, contrastes, mouvement réduit.",
     "Suivre les informations à confirmer grâce à un rapport généré à chaque build."
   ],
-  "equipe": { "taille": 1, "membres": [], "role_kerem": "Conception et développement" },
+  "equipe": {
+    "taille": 1,
+    "membres": [],
+    "role_kerem": "Conception et développement"
+  },
   "contribution_perso": [
     "Définition du modèle de données et du statut de chaque fait (confirmé / à confirmer).",
     "Générateur Node.js sans dépendance et gabarits de pages.",
@@ -24,9 +32,24 @@
     "Déploiement sur GitHub Pages et copie de secours sur clé USB."
   ],
   "repartition": [],
-  "environnement": ["Node.js 18 ou plus", "Git, GitHub Pages", "Navigateur sans connexion (test file://)"],
-  "technologies": ["HTML5", "CSS", "JavaScript", "Node.js", "SVG", "Git", "GitHub Actions"],
-  "architecture": { "schema": "", "tableau_serveurs": [] },
+  "environnement": [
+    "Node.js 18 ou plus",
+    "Git, GitHub Pages",
+    "Navigateur sans connexion (test file://)"
+  ],
+  "technologies": [
+    "HTML5",
+    "CSS",
+    "JavaScript",
+    "Node.js",
+    "SVG",
+    "Git",
+    "GitHub Actions"
+  ],
+  "architecture": {
+    "schema": "",
+    "tableau_serveurs": []
+  },
   "etapes": [
     "Inventaire du contenu de l'ancien site et correction des informations fausses ou obsolètes.",
     "Modèle de données : une réalisation par fichier JSON, chaque fait avec un statut.",
@@ -45,17 +68,23 @@
     "Un contrôle de couverture des compétences à chaque build."
   ],
   "livrables": [
-    { "titre": "Code source sur GitHub", "fichier": "https://github.com/kremsshack/portfolio-e5", "type": "lien" }
+    {
+      "titre": "Code source sur GitHub",
+      "fichier": "https://github.com/kremsshack/e5",
+      "type": "lien"
+    }
   ],
   "preuves": [],
   "competences": [
-    { "code": "B1.3", "justification": "Je développe et publie un site web qui valorise mon identité professionnelle, avec des mentions légales à jour." },
-    { "code": "B1.6", "justification": "Le portfolio est mon outil d'identité professionnelle : il présente mon parcours, ma veille et mon projet professionnel." }
+    {
+      "code": "B1.3",
+      "justification": "Je développe et publie un site web qui valorise mon identité professionnelle, avec des mentions légales à jour."
+    },
+    {
+      "code": "B1.6",
+      "justification": "Le portfolio est mon outil d'identité professionnelle : il présente mon parcours, ma veille et mon projet professionnel."
+    }
   ],
-  "statut_faits": {
-    "livrables": "a_confirmer"
-  },
-  "notes_statut": {
-    "livrables": "Créer le dépôt kremsshack/portfolio-e5 (ou kremsshack.github.io) puis confirmer l'URL."
-  }
+  "statut_faits": {},
+  "notes_statut": {}
 }
