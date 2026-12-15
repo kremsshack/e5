@@ -1,0 +1,117 @@
+{
+  "_aide": "Déroulé du diaporama E5. 'duree' en secondes. 'type' choisit le gabarit de la slide ; les données viennent des fichiers de contenu (aucune double saisie). 'notes' = phrases d'appui pour l'oral, pas un texte à lire.",
+  "objectif_secondes": 600,
+  "slides": [
+    {
+      "type": "titre",
+      "duree": 20,
+      "notes": [
+        "Bonjour. Je m'appelle Kerem Yilmaz, je suis en 2e année de BTS SIO option SISR à SUP-FORMATION.",
+        "Je vais vous présenter en dix minutes mon parcours et les réalisations qui couvrent les six compétences du bloc 1.",
+        "Tout ce que je montre est accessible dans mon portfolio : je pourrai y revenir pendant vos questions."
+      ]
+    },
+    {
+      "type": "parcours",
+      "duree": 60,
+      "notes": [
+        "Bac général en 2025, spécialités maths et physique-chimie, puis le BTS SIO SISR depuis septembre 2025.",
+        "Stage de 1re année chez Netz Informatique à Haguenau, et stage de 2e année en cours au restaurant Côte à Côte.",
+        "Mon objectif : le BUT R&T parcours Cybersécurité à Colmar en alternance, puis une école d'ingénieurs.",
+        "Les certifications à droite sont des objectifs : seule la FCA est en préparation."
+      ]
+    },
+    {
+      "type": "matrice",
+      "duree": 60,
+      "notes": [
+        "Voici la vue d'ensemble : chaque ligne est une réalisation, chaque colonne une compétence.",
+        "Les six compétences sont couvertes, et chacune par au moins deux réalisations.",
+        "Le document officiel reste le tableau de synthèse .xlsx déposé avec le dossier."
+      ]
+    },
+    {
+      "type": "projet",
+      "realisation": "ap2-parcus",
+      "duree": 105,
+      "notes": [
+        "Le besoin : un SI 100 % externalisé, des SLA inadaptés, une non-conformité RGPD article 32 et aucune visibilité sur le parc.",
+        "L'architecture : un serveur Windows pour l'AD, le DNS, le DHCP et les GPO, un serveur Ubuntu pour GLPI et RustDesk.",
+        "Mon rôle : chef de projet. Je détaille ma contribution personnelle [à préciser avant l'oral].",
+        "Le résultat : 10 750 € HT en interne contre 16 524 € TTC chez le prestataire, et 17,5/20 en évaluation par les pairs."
+      ]
+    },
+    {
+      "type": "projet",
+      "realisation": "ap3-ifide",
+      "duree": 105,
+      "notes": [
+        "Trois sites, un par étudiant : je suis responsable de Colmar.",
+        "Le socle commun : AD répliqué entre sites, DHCP Failover, VPN IPsec via pfSense.",
+        "Sur mon site : Windows Server Core, volume E:, partages SMB chiffrés avec EncryptData, droits NTFS.",
+        "Raconter UN incident de bout en bout : symptôme, diagnostic, commandes, cause, solution, vérification [à choisir et à préparer avec les vraies sorties]."
+      ]
+    },
+    {
+      "type": "projet",
+      "realisation": "stage-netz",
+      "duree": 75,
+      "notes": [
+        "Netz Informatique : environ 15 salariés, support pour particuliers et entreprises.",
+        "Mission phare : le réseau d'un commerce, avec un Wi-Fi public isolé du réseau des caisses et du paiement.",
+        "Le poste qui ne démarrait plus : diagnostic, puis Windows 11 hors prérequis. J'insiste sur l'analyse des risques et l'accord du client.",
+        "Si le jury demande : pas de TPM, donc pas de BitLocker adossé au TPM, et des mises à jour non garanties par Microsoft."
+      ]
+    },
+    {
+      "type": "projet",
+      "realisation": "stage-cote-a-cote",
+      "duree": 45,
+      "notes": [
+        "Stage en cours depuis le 21 décembre 2026.",
+        "Le besoin : caisses dont des caisses automatiques, couverture Wi-Fi complète, et trois segments isolés.",
+        "Annoncer honnêtement l'avancement à la date de l'épreuve [à mettre à jour]."
+      ]
+    },
+    {
+      "type": "duo",
+      "realisations": ["ap1-aquafix", "abv-habitat"],
+      "titre": "Présence en ligne",
+      "duree": 45,
+      "notes": [
+        "Aquafix : entreprise fictive de l'AP1, site from scratch avec un formulaire PHPMailer.",
+        "ABV Habitat : un vrai client, dans le cadre de mon activité de prestations : site, Instagram, Google Workspace, Pennylane.",
+        "Point commun : aucun template, du code que je maîtrise et que je peux expliquer."
+      ]
+    },
+    {
+      "type": "devpro",
+      "duree": 45,
+      "notes": [
+        "Ma veille porte sur l'IA appliquée à l'administration et à la sécurité des infrastructures.",
+        "Méthode : sources fiables, tri, lecture, synthèse personnelle, publication sur le portfolio.",
+        "Certifications obtenues : AI Literacy et Cisco Introduction to Cybersecurity. FCA en préparation.",
+        "Mon lab est isolé, avec des cibles volontairement vulnérables : un cadre éthique et légal."
+      ]
+    },
+    {
+      "type": "conclusion",
+      "duree": 20,
+      "retenir": [
+        "Comprendre le besoin avant de choisir la technique.",
+        "Documenter et tester ce que je mets en service.",
+        "Séparer ce que j'ai fait de ce que l'équipe a fait."
+      ],
+      "notes": [
+        "Ce que je retiens : le besoin d'abord, des tests et de la documentation, et l'honnêteté sur ma contribution.",
+        "Je vous remercie. Je suis prêt pour vos questions."
+      ]
+    }
+  ],
+  "statut_faits": {
+    "retenir": "a_confirmer"
+  },
+  "notes_statut": {
+    "retenir": "Les trois leçons de la conclusion sont une proposition : à reformuler avec tes mots."
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "_aide": "obtenues = certifications réellement obtenues (avec document). entrainement = plateformes de pratique (ce ne sont PAS des certifications). lab = environnement personnel.",
+  "obtenues": [
+    {
+      "id": "ai-literacy",
+      "nom": "AI Literacy",
+      "organisme": "[À COMPLÉTER : organisme délivrant le certificat]",
+      "date": "25/06/2026",
+      "resultat": "100/100",
+      "document": "docs/certificat-ai-literacy.pdf",
+      "statut": "confirme"
+    },
+    {
+      "id": "cisco-intro-cyber",
+      "nom": "Introduction to Cybersecurity",
+      "organisme": "Cisco Networking Academy",
+      "date": "2025",
+      "resultat": "",
+      "document": "docs/certificat-cisco-intro-cybersecurity.pdf",
+      "statut": "confirme"
+    }
+  ],
+  "en_preparation": [
+    { "nom": "Fortinet FCA (Fortinet Certified Associate)", "etat": "En préparation" }
+  ],
+  "entrainement": [
+    { "nom": "OverTheWire Bandit", "detail": "Niveau 14 atteint : commandes Linux, permissions, SSH, manipulation de fichiers." },
+    { "nom": "TryHackMe", "detail": "Parcours guidés sur des machines d'entraînement." },
+    { "nom": "HackTheBox", "detail": "Machines et challenges d'entraînement." }
+  ],
+  "lab": {
+    "titre": "Lab de sécurité personnel",
+    "description": "Un lab virtualisé et isolé du réseau domestique, avec des cibles volontairement vulnérables. Je n'y attaque que mes propres machines : c'est un cadre éthique et légal, pensé pour comprendre les attaques afin de mieux défendre.",
+    "elements": [
+      "Kali Linux (poste d'analyse)",
+      "Metasploitable et une VM Windows (cibles volontairement vulnérables)",
+      "Burp Suite (analyse du trafic web)",
+      "pfSense / OPNsense (filtrage et segmentation du lab)",
+      "Nmap, Metasploit, John the Ripper, Hashcat, Wireshark"
+    ],
+    "cadre": "Réseau Host-Only sans accès à Internet pour les cibles. Aucun test sur un système tiers."
+  }
+}

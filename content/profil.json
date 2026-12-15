@@ -1,0 +1,70 @@
+{
+  "_aide": "Identité, contacts, parcours et projet professionnel. Chaque fait sensible a un statut dans statut_faits : \"confirme\" ou \"a_confirmer\".",
+  "prenom": "Kerem",
+  "nom": "YILMAZ",
+  "nom_affiche": "Kerem Yilmaz",
+  "monogramme": "KY",
+  "formation": "BTS SIO option SISR",
+  "annee": "2e année",
+  "ecole": "SUP-FORMATION Eckbolsheim",
+  "session": "2027",
+  "localisation": "Haguenau (67)",
+  "mobilite": "Permis B, véhiculé",
+  "email": "kryilmaz@proton.me",
+  "linkedin": "https://www.linkedin.com/in/kerem-yilmaz-79b81436a/",
+  "github": "https://github.com/kremsshack",
+  "site_url": "https://kremsshack.github.io/portfolio-e5/",
+  "accroche": "Comprendre le besoin, construire l'infrastructure, la sécuriser, puis prouver qu'elle fonctionne.",
+  "positionnement": "Technicien systèmes et réseaux en formation",
+  "pitch": [
+    "Étudiant en 2e année de BTS SIO option SISR, je construis mes compétences en administration systèmes et réseaux, en cybersécurité, en virtualisation et en automatisation : Windows Server, Active Directory, GPO, DHCP, DNS, pfSense, Linux, VMware.",
+    "Ma méthode : comprendre l'architecture globale du SI, identifier le vrai besoin, concevoir une solution adaptée, puis vérifier qu'elle fonctionne et la documenter.",
+    "Je m'intéresse aussi au développement web et à l'IA appliquée aux infrastructures."
+  ],
+  "parcours": [
+    { "id": "bac", "date": "2025", "titre": "Baccalauréat général", "detail": "Spécialités Mathématiques et Physique-Chimie.", "etat": "passe" },
+    { "id": "bts", "date": "09/2025", "titre": "BTS SIO option SISR", "detail": "SUP-FORMATION Eckbolsheim. Session d'examen 2027.", "etat": "en_cours" },
+    { "id": "stage1", "date": "04/2026 → 06/2026", "titre": "Stage de 1re année : Netz Informatique", "detail": "Support, réseau Cisco, mise en place du réseau d'un commerce client.", "etat": "passe", "lien": "realisations/stage-netz.html" },
+    { "id": "ap3", "date": "09/2026", "titre": "AP3 IFIDE : infrastructure multisite", "detail": "Site de Colmar : AD inter-sites, DHCP Failover, VPN IPsec, partages chiffrés.", "etat": "en_cours", "lien": "realisations/ap3-ifide.html" },
+    { "id": "stage2", "date": "12/2026", "titre": "Stage de 2e année : restaurant Côte à Côte", "detail": "Infrastructure réseau complète et segmentée du restaurant.", "etat": "en_cours", "lien": "realisations/stage-cote-a-cote.html" },
+    { "id": "but", "date": "09/2027", "titre": "BUT Réseaux & Télécommunications, parcours Cybersécurité", "detail": "IUT de Colmar, en alternance.", "etat": "objectif" },
+    { "id": "insa", "date": "Ensuite", "titre": "École d'ingénieurs", "detail": "INSA visée.", "etat": "objectif" }
+  ],
+  "engagement": "Délégué de classe trois années consécutives.",
+  "projet_pro": {
+    "resume": "Devenir administrateur systèmes et réseaux, puis évoluer vers l'ingénierie en cybersécurité ou l'architecture d'infrastructures.",
+    "etapes": [
+      "BUT Réseaux & Télécommunications parcours Cybersécurité à l'IUT de Colmar, en alternance.",
+      "École d'ingénieurs (INSA visée).",
+      "Administrateur systèmes et réseaux, puis ingénieur cybersécurité ou architecte d'infrastructures."
+    ],
+    "certifications_visees": [
+      { "nom": "Fortinet FCA", "etat": "En préparation" },
+      { "nom": "Cisco CCNA", "etat": "Objectif" },
+      { "nom": "CompTIA Security+", "etat": "Objectif" },
+      { "nom": "eJPT", "etat": "Objectif" },
+      { "nom": "TOEIC 900+", "etat": "Objectif" }
+    ]
+  },
+  "profil_perso": {
+    "afficher": true,
+    "lignes": [
+      "Handball : Championnats de France 2022, surclassé en Senior N2 à 17 ans.",
+      "Kick-boxing et JJB/grappling en compétition (tournois européens), échecs.",
+      "Expérience commerciale chez Orange : le contact client en conditions réelles."
+    ]
+  },
+  "langues": "Français et turc (langues natives), anglais (intermédiaire).",
+  "statut_faits": {
+    "email": "confirme",
+    "profil_perso": "a_confirmer",
+    "site_url": "a_confirmer",
+    "parcours.stage2": "a_confirmer"
+  },
+  "notes_statut": {
+    "email": "L'orthographe proton.me est confirmée par l'ancien site et les mentions légales.",
+    "profil_perso": "Garder ou retirer cette section ? Passer \"afficher\" à false pour la masquer.",
+    "site_url": "URL GitHub Pages supposée : à confirmer après la mise en ligne.",
+    "parcours.stage2": "Date de fin du stage à confirmer."
+  }
+}

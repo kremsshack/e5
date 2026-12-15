@@ -1,0 +1,75 @@
+{
+  "id": "stage-cote-a-cote",
+  "ordre": 7,
+  "titre": "Stage restaurant Côte à Côte",
+  "sous_titre": "Infrastructure réseau complète et segmentée d'un restaurant, stage de 2e année",
+  "resume": "Concevoir et déployer le réseau d'un restaurant : caisses (dont des caisses automatiques), switches, Wi-Fi et segmentation entre paiement, réseau interne et Wi-Fi clients.",
+  "categorie": "pro_2A",
+  "cadre": "Stage de 2e année (10 semaines)",
+  "entreprise": {
+    "nom": "Restaurant Côte à Côte (société KEREM Y.)",
+    "lieu": "Haguenau (67)",
+    "activite": "Restauration",
+    "tuteur": "Arif Yilmaz, gérant"
+  },
+  "periode": { "debut": "21/12/2026", "fin": "[À COMPLÉTER : date de fin]", "statut": "en_cours" },
+  "contexte": "Le restaurant Côte à Côte, à Haguenau, a besoin d'une infrastructure réseau complète. Je la conçois et la déploie pendant mon stage de 2e année, sous la responsabilité du gérant.",
+  "besoin": "Les caisses, dont des caisses automatiques, et le paiement doivent fonctionner de façon fiable et isolée. Les clients doivent avoir un Wi-Fi qui ne donne jamais accès au réseau interne, et tout l'établissement doit être couvert.",
+  "objectifs": [
+    "Segmenter le réseau : au minimum un réseau caisses/paiement, un réseau interne et un Wi-Fi clients isolé.",
+    "Couvrir tout l'établissement en Wi-Fi.",
+    "Intégrer les caisses, dont les caisses automatiques.",
+    "Documenter l'installation pour l'exploitation."
+  ],
+  "equipe": { "taille": 0, "membres": [], "role_kerem": "Stagiaire, en charge de l'infrastructure réseau" },
+  "existant": "[À COMPLÉTER : état du réseau à mon arrivée (box, équipements, câblage)]",
+  "contribution_perso": ["[À COMPLÉTER au fil du stage]"],
+  "repartition": [],
+  "environnement": ["[À COMPLÉTER : matériel retenu]"],
+  "technologies": ["Segmentation réseau", "VLAN", "Wi-Fi", "Switches", "Caisses et terminal de paiement"],
+  "architecture": {
+    "schema": "",
+    "tableau_serveurs": [],
+    "plan_adressage": [
+      { "segment": "Caisses et paiement", "vlan": "[À COMPLÉTER]", "reseau": "[À COMPLÉTER]", "acces": "Sortie limitée aux services de paiement et de caisse" },
+      { "segment": "Réseau interne", "vlan": "[À COMPLÉTER]", "reseau": "[À COMPLÉTER]", "acces": "Postes et équipements du personnel" },
+      { "segment": "Wi-Fi clients", "vlan": "[À COMPLÉTER]", "reseau": "[À COMPLÉTER]", "acces": "Internet seulement, isolé des autres segments" }
+    ]
+  },
+  "materiel": ["[À COMPLÉTER : switches]", "[À COMPLÉTER : bornes Wi-Fi]", "[À COMPLÉTER : routeur ou firewall]", "[À COMPLÉTER : caisses et caisses automatiques]"],
+  "etapes": [
+    "Relevé de l'existant et du besoin avec le gérant.",
+    "Conception de l'architecture cible et du plan d'adressage (VLAN).",
+    "Choix et commande du matériel.",
+    "Câblage, installation des switches et des bornes Wi-Fi.",
+    "Configuration de la segmentation et des règles de filtrage.",
+    "Intégration des caisses et du paiement.",
+    "Tests, mise en service et documentation."
+  ],
+  "incidents": [],
+  "tests": ["[À COMPLÉTER : isolement du Wi-Fi clients, couverture Wi-Fi, fonctionnement des caisses et du paiement]"],
+  "resultats": ["Stage en cours."],
+  "bilan": "[À COMPLÉTER en fin de stage]",
+  "documentation": "[À COMPLÉTER : dossier d'exploitation remis au gérant]",
+  "livrables": [
+    { "titre": "Attestation de stage", "fichier": "", "type": "sur_demande" }
+  ],
+  "preuves": [
+    { "type": "schema", "fichier": "cote-a-cote-architecture.webp", "legende": "Architecture cible du réseau du restaurant.", "ce_que_ca_prouve": "La segmentation entre paiement, réseau interne et Wi-Fi clients.", "competence": "B1.1" },
+    { "type": "capture", "fichier": "cote-a-cote-vlan.webp", "legende": "Configuration des VLAN.", "ce_que_ca_prouve": "La mise en œuvre de la segmentation.", "competence": "B1.5" }
+  ],
+  "competences": [
+    { "code": "B1.1", "justification": "Visée : recenser le matériel et cloisonner le réseau du restaurant selon les usages." },
+    { "code": "B1.2", "justification": "Visée : traiter les demandes du gérant et les incidents pendant la mise en place." },
+    { "code": "B1.4", "justification": "Visée : planifier le projet, du relevé de l'existant à la mise en service." },
+    { "code": "B1.5", "justification": "Visée : déployer le réseau, le tester et accompagner le personnel." }
+  ],
+  "statut_faits": {
+    "periode": "a_confirmer",
+    "competences": "a_confirmer"
+  },
+  "notes_statut": {
+    "periode": "Date de fin du stage à confirmer.",
+    "competences": "Compétences provisoires, à confirmer en fin de stage."
+  }
+}

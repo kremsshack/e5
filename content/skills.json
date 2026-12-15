@@ -1,0 +1,86 @@
+{
+  "_aide": "Compétences techniques. Niveaux possibles : projet (Pratiqué en projet/entreprise), lab (Pratiqué en lab), theorie (Connaissances théoriques), apprentissage (En apprentissage). 'preuves' = identifiants de réalisations.",
+  "niveaux": {
+    "projet": "Pratiqué en projet ou en entreprise",
+    "lab": "Pratiqué en lab",
+    "theorie": "Connaissances théoriques",
+    "apprentissage": "En apprentissage"
+  },
+  "categories": [
+    {
+      "nom": "Systèmes",
+      "items": [
+        { "nom": "Windows Server 2025", "niveau": "projet", "preuves": ["ap2-parcus", "ap3-ifide"] },
+        { "nom": "Active Directory, OU, GPO", "niveau": "projet", "preuves": ["ap2-parcus", "ap3-ifide"] },
+        { "nom": "Windows Server Core", "niveau": "projet", "preuves": ["ap3-ifide"] },
+        { "nom": "DFS / DFSR", "niveau": "apprentissage", "preuves": ["ap3-ifide"] },
+        { "nom": "Permissions NTFS, partages SMB", "niveau": "projet", "preuves": ["ap3-ifide"] },
+        { "nom": "Ubuntu Server / Linux", "niveau": "projet", "preuves": ["ap2-parcus"] },
+        { "nom": "PowerShell", "niveau": "lab", "preuves": ["ap3-ifide"] },
+        { "nom": "Bash", "niveau": "lab", "preuves": [] }
+      ]
+    },
+    {
+      "nom": "Réseaux",
+      "items": [
+        { "nom": "DHCP, DNS, plan d'adressage", "niveau": "projet", "preuves": ["ap2-parcus", "ap3-ifide"] },
+        { "nom": "DHCP Failover", "niveau": "projet", "preuves": ["ap3-ifide"] },
+        { "nom": "Switches et routeurs Cisco", "niveau": "projet", "preuves": ["stage-netz"] },
+        { "nom": "Segmentation réseau, règles de firewall", "niveau": "projet", "preuves": ["stage-netz", "stage-cote-a-cote"] },
+        { "nom": "VPN IPsec site-à-site", "niveau": "projet", "preuves": ["ap3-ifide"] },
+        { "nom": "VLAN", "niveau": "apprentissage", "preuves": ["stage-cote-a-cote"] },
+        { "nom": "Wireshark (analyse de trames)", "niveau": "lab", "preuves": [] }
+      ]
+    },
+    {
+      "nom": "Virtualisation",
+      "items": [
+        { "nom": "VMware Workstation", "niveau": "projet", "preuves": ["ap3-ifide"] },
+        { "nom": "VirtualBox", "niveau": "lab", "preuves": [] }
+      ]
+    },
+    {
+      "nom": "Sécurité",
+      "items": [
+        { "nom": "pfSense", "niveau": "projet", "preuves": ["ap3-ifide"] },
+        { "nom": "BitLocker (clés sauvegardées dans l'AD)", "niveau": "projet", "preuves": ["ap2-parcus"] },
+        { "nom": "Partages SMB chiffrés, ACL", "niveau": "projet", "preuves": ["ap3-ifide"] },
+        { "nom": "Kali Linux, Metasploit, Nmap", "niveau": "lab", "preuves": [] },
+        { "nom": "John the Ripper, Hashcat", "niveau": "lab", "preuves": [] },
+        { "nom": "Burp Suite", "niveau": "lab", "preuves": [] },
+        { "nom": "RGPD appliqué au SI (art. 32)", "niveau": "theorie", "preuves": ["ap2-parcus"] },
+        { "nom": "Fortinet (FCA)", "niveau": "apprentissage", "preuves": [] }
+      ]
+    },
+    {
+      "nom": "Développement",
+      "items": [
+        { "nom": "HTML, CSS, JavaScript", "niveau": "projet", "preuves": ["ap1-aquafix", "abv-habitat", "portfolio"] },
+        { "nom": "PHP 8, PHPMailer, SMTP", "niveau": "projet", "preuves": ["ap1-aquafix"] },
+        { "nom": "Node.js (générateur de ce site)", "niveau": "projet", "preuves": ["portfolio"] },
+        { "nom": "WordPress", "niveau": "projet", "preuves": ["stage-netz"] }
+      ]
+    },
+    {
+      "nom": "Outils",
+      "items": [
+        { "nom": "GLPI (inventaire, helpdesk)", "niveau": "projet", "preuves": ["ap2-parcus"] },
+        { "nom": "RustDesk auto-hébergé", "niveau": "projet", "preuves": ["ap2-parcus"] },
+        { "nom": "Git, GitHub", "niveau": "projet", "preuves": ["ap1-aquafix", "portfolio"] },
+        { "nom": "Google Workspace (administration)", "niveau": "projet", "preuves": ["abv-habitat"] },
+        { "nom": "draw.io, diagramme de Gantt", "niveau": "projet", "preuves": ["ap2-parcus"] }
+      ]
+    },
+    {
+      "nom": "IA",
+      "items": [
+        { "nom": "Culture de l'IA (AI Literacy, 100/100)", "niveau": "theorie", "preuves": [] },
+        { "nom": "Assistants IA pour la documentation et le développement", "niveau": "projet", "preuves": ["portfolio"] },
+        { "nom": "Automatisation de la veille par IA", "niveau": "apprentissage", "preuves": [] }
+      ]
+    }
+  ],
+  "statut_faits": {
+    "Assistants IA pour la documentation et le développement": "a_confirmer"
+  }
+}

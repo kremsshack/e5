@@ -1,0 +1,66 @@
+{
+  "id": "ap1-aquafix",
+  "ordre": 4,
+  "titre": "Aquafix",
+  "sous_titre": "Site vitrine d'un artisan plombier-chauffagiste (AP1)",
+  "resume": "Un site vitrine écrit from scratch, sans framework ni template, avec un formulaire de contact qui envoie un e-mail automatiquement.",
+  "categorie": "formation",
+  "cadre": "Atelier de professionnalisation 1 (AP1)",
+  "periode": { "debut": "01/2026", "fin": "03/2026", "statut": "termine" },
+  "contexte": "Dans le cadre de l'AP1, j'ai réalisé le site vitrine d'Aquafix, une entreprise fictive d'artisan plombier-chauffagiste. Le cas est pédagogique : il n'y a pas de client réel.",
+  "besoin": "L'artisan doit être trouvé en ligne, inspirer confiance et recevoir des demandes de devis sans que le visiteur ait besoin d'ouvrir sa messagerie.",
+  "objectifs": [
+    "Présenter les services et la zone d'intervention de façon claire, sur mobile comme sur ordinateur.",
+    "Recevoir les demandes de contact par e-mail, automatiquement.",
+    "Poser les bases du référencement naturel (structure, balises, performances)."
+  ],
+  "equipe": { "taille": 1, "membres": [], "role_kerem": "Réalisation complète, seul." },
+  "contribution_perso": [
+    "Conception de l'arborescence et de la maquette.",
+    "Intégration HTML/CSS responsive, sans framework ni template.",
+    "Formulaire de contact en PHP 8 avec PHPMailer et envoi SMTP.",
+    "Versionnement avec Git et mise en place du SEO de base."
+  ],
+  "repartition": [],
+  "environnement": ["Serveur web avec PHP 8", "Compte SMTP dédié à l'envoi"],
+  "technologies": ["HTML", "CSS", "JavaScript", "PHP 8", "PHPMailer", "SMTP", "Git"],
+  "architecture": { "schema": "", "tableau_serveurs": [] },
+  "etapes": [
+    "Analyse du besoin de l'artisan et définition de l'arborescence.",
+    "Maquette, puis intégration HTML/CSS responsive.",
+    "Développement du formulaire : validation des champs, puis envoi via PHPMailer en SMTP.",
+    "Optimisations SEO de base : titres, méta-descriptions, structure sémantique.",
+    "Tests sur mobile et ordinateur, puis tests d'envoi réels."
+  ],
+  "incidents": [],
+  "tests": [
+    "Envoi du formulaire et réception effective du mail dans la boîte de destination.",
+    "Affichage vérifié sur mobile, tablette et ordinateur."
+  ],
+  "resultats": [
+    "Site vitrine fonctionnel, responsive, avec formulaire de contact opérationnel.",
+    "Identifiants SMTP sortis du code publié (ils ne doivent jamais apparaître dans le dépôt)."
+  ],
+  "livrables": [
+    { "titre": "Dépôt GitHub du projet", "fichier": "[À COMPLÉTER : URL du dépôt GitHub Aquafix]", "type": "lien" }
+  ],
+  "preuves": [
+    { "type": "capture", "fichier": "aquafix-accueil.webp", "legende": "Page d'accueil du site Aquafix.", "ce_que_ca_prouve": "Le rendu final du site vitrine, conçu sans template.", "competence": "B1.3" },
+    { "type": "capture", "fichier": "aquafix-formulaire-mail.webp", "legende": "Formulaire de contact et mail reçu.", "ce_que_ca_prouve": "Le formulaire fonctionne de bout en bout : la demande arrive bien par e-mail.", "competence": "B1.5" },
+    { "type": "capture", "fichier": "aquafix-arborescence.webp", "legende": "Arborescence des fichiers du projet.", "ce_que_ca_prouve": "L'organisation du code et la séparation des responsabilités.", "competence": "B1.4" },
+    { "type": "code", "fichier": "aquafix-phpmailer.webp", "legende": "Extrait du traitement PHPMailer (identifiants SMTP masqués).", "ce_que_ca_prouve": "L'envoi est sécurisé : les secrets ne sont pas dans le code publié.", "competence": "B1.3" }
+  ],
+  "competences": [
+    { "code": "B1.3", "justification": "J'ai participé à la valorisation en ligne d'une organisation avec un site vitrine responsive et un référencement de base." },
+    { "code": "B1.4", "justification": "J'ai organisé le projet seul : analyse du besoin, arborescence, planification, puis livraison dans les délais de l'AP." },
+    { "code": "B1.5", "justification": "J'ai testé puis mis à disposition un service de contact qui fonctionne : formulaire, envoi SMTP et réception du mail." }
+  ],
+  "statut_faits": {
+    "periode": "a_confirmer",
+    "livrables": "a_confirmer"
+  },
+  "notes_statut": {
+    "periode": "Le tableau de synthèse indiquait 01/2025 → 03/2026 (incohérent). Retenu : 01/2026 → 03/2026.",
+    "livrables": "Confirmer que le dépôt GitHub existe et qu'il est public."
+  }
+}

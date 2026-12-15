@@ -1,0 +1,61 @@
+{
+  "id": "abv-habitat",
+  "ordre": 6,
+  "titre": "ABV Habitat",
+  "sous_titre": "Présence en ligne et outils d'un poseur de menuiseries",
+  "resume": "Pour un client réel, dans le cadre de mon activité de prestations informatiques : site vitrine natif, Instagram, Google Workspace et facturation électronique.",
+  "categorie": "perso",
+  "cadre": "Mon activité de prestations informatiques (Vizir)",
+  "periode": { "debut": "[À COMPLÉTER]", "fin": "[À COMPLÉTER]", "statut": "termine" },
+  "contexte": "ABV Habitat est une entreprise de pose de menuiseries basée à Haguenau. Je suis intervenu pour elle dans le cadre de Vizir, mon activité de prestations informatiques pour les TPE et PME.",
+  "besoin": "L'entreprise avait besoin d'être visible en ligne, de montrer ses chantiers et de disposer d'outils de travail professionnels : messagerie, documents partagés et facturation.",
+  "objectifs": [
+    "Créer un site vitrine à l'image de l'entreprise, avec une galerie de réalisations facile à mettre à jour.",
+    "Animer le compte Instagram.",
+    "Mettre en place Google Workspace.",
+    "Passer à la facturation électronique avec Pennylane."
+  ],
+  "equipe": { "taille": 1, "membres": [], "role_kerem": "Prestataire, seul" },
+  "contribution_perso": [
+    "Site vitrine en HTML, CSS et JavaScript natifs, avec une identité sombre et laiton.",
+    "Galerie alimentée par un fichier JSON, pour ajouter des chantiers sans toucher au code.",
+    "Gestion du compte Instagram.",
+    "Mise en place de Google Workspace et de la facturation électronique sous Pennylane."
+  ],
+  "repartition": [],
+  "environnement": ["Hébergement web [À COMPLÉTER]", "Google Workspace", "Pennylane"],
+  "technologies": ["HTML", "CSS", "JavaScript", "JSON", "Google Workspace", "Pennylane", "Instagram"],
+  "architecture": { "schema": "", "tableau_serveurs": [] },
+  "etapes": [
+    "Recueil du besoin auprès du client.",
+    "Conception de l'identité visuelle et du site vitrine.",
+    "Galerie dynamique alimentée par JSON.",
+    "Mise en place de Google Workspace et de Pennylane.",
+    "Livraison et prise en main par le client."
+  ],
+  "incidents": [],
+  "tests": ["[À COMPLÉTER : tests réalisés avant la livraison]"],
+  "resultats": ["Site livré au client. [À COMPLÉTER : date de mise en ligne]"],
+  "livrables": [
+    { "titre": "Site ABV Habitat", "fichier": "[À COMPLÉTER : URL du site ABV Habitat]", "type": "lien" }
+  ],
+  "preuves": [
+    { "type": "capture", "fichier": "abv-accueil.webp", "legende": "Page d'accueil du site ABV Habitat.", "ce_que_ca_prouve": "L'identité visuelle livrée au client.", "competence": "B1.3" },
+    { "type": "capture", "fichier": "abv-galerie.webp", "legende": "Galerie de réalisations alimentée par JSON.", "ce_que_ca_prouve": "Un site qui exploite les données de l'organisation.", "competence": "B1.3" },
+    { "type": "capture", "fichier": "abv-workspace.webp", "legende": "Console d'administration Google Workspace (anonymisée).", "ce_que_ca_prouve": "La mise à disposition d'un service de messagerie et de documents.", "competence": "B1.5" }
+  ],
+  "competences": [
+    { "code": "B1.3", "justification": "J'ai valorisé l'image d'une entreprise réelle avec un site exploitant ses données (galerie JSON) et un compte Instagram." },
+    { "code": "B1.5", "justification": "J'ai mis à disposition du client des services opérationnels (Google Workspace, Pennylane) et l'ai accompagné dans leur prise en main." }
+  ],
+  "statut_faits": {
+    "cadre": "a_confirmer",
+    "categorie": "a_confirmer",
+    "periode": "a_confirmer"
+  },
+  "notes_statut": {
+    "cadre": "Vizir est-il une micro-entreprise déclarée (SIRET) ou un projet ?",
+    "categorie": "Catégorie à utiliser dans le tableau de synthèse : à valider avec le formateur.",
+    "periode": "Dates de la prestation à compléter."
+  }
+}

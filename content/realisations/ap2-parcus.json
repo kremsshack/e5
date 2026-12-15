@@ -1,0 +1,106 @@
+{
+  "id": "ap2-parcus",
+  "ordre": 1,
+  "vedette": true,
+  "titre": "PARCUS",
+  "sous_titre": "Internalisation du système d'information (AP2)",
+  "resume": "Reprendre en main un SI 100 % externalisé : 83 identités dans l'AD, BitLocker, inventaire et helpdesk GLPI, prise en main à distance auto-hébergée.",
+  "categorie": "formation",
+  "cadre": "Atelier de professionnalisation 2 (AP2), Groupe Charlie",
+  "periode": { "debut": "12/03/2026", "fin": "26/06/2026", "statut": "termine" },
+  "contexte": "PARCUS est une société de gestion de stationnement de l'Eurométropole de Strasbourg qui compte 83 collaborateurs. Son système d'information est entièrement externalisé.",
+  "besoin": "Les délais d'intervention du prestataire (SLA) ne conviennent pas, la prise en main à distance n'est pas conforme au RGPD (article 32) et l'entreprise n'a aucune visibilité sur son parc. Elle veut internaliser son SI à un coût maîtrisé.",
+  "objectifs": [
+    "Centraliser les identités et les postes dans un domaine Active Directory.",
+    "Chiffrer les postes et sauvegarder les clés de récupération.",
+    "Inventorier automatiquement le parc et traiter les demandes avec un helpdesk.",
+    "Assurer une assistance à distance conforme au RGPD.",
+    "Chiffrer le projet et le comparer au devis du prestataire."
+  ],
+  "equipe": {
+    "taille": 2,
+    "membres": ["Arthur Simon"],
+    "afficher_noms": true,
+    "role_kerem": "Chef de projet"
+  },
+  "contribution_perso": [
+    "Pilotage du projet en tant que chef de projet : planning (Gantt), coordination du binôme et suivi des livrables.",
+    "[À COMPLÉTER : tâches techniques que j'ai réalisées moi-même (ex. AD, GPO, BitLocker, GLPI, RustDesk)]",
+    "[À COMPLÉTER : parties du dossier écrites par moi (étude comparative, budget, schéma)]"
+  ],
+  "repartition": [
+    { "tache": "Pilotage, planning (Gantt)", "kerem": "[À COMPLÉTER]", "binome": "[À COMPLÉTER]" },
+    { "tache": "Active Directory, OU et GPO", "kerem": "[À COMPLÉTER]", "binome": "[À COMPLÉTER]" },
+    { "tache": "BitLocker et sauvegarde des clés", "kerem": "[À COMPLÉTER]", "binome": "[À COMPLÉTER]" },
+    { "tache": "Serveur Linux : GLPI, MariaDB, Apache", "kerem": "[À COMPLÉTER]", "binome": "[À COMPLÉTER]" },
+    { "tache": "RustDesk auto-hébergé", "kerem": "[À COMPLÉTER]", "binome": "[À COMPLÉTER]" },
+    { "tache": "Étude comparative et matrices de scoring", "kerem": "[À COMPLÉTER]", "binome": "[À COMPLÉTER]" },
+    { "tache": "Budget, schéma réseau, plan d'adressage", "kerem": "[À COMPLÉTER]", "binome": "[À COMPLÉTER]" }
+  ],
+  "environnement": ["Windows Server 2025", "Ubuntu Server 24.04", "Windows 11 Pro (83 postes)", "Réseau 192.168.100.0/24"],
+  "technologies": ["AD DS", "DNS", "DHCP", "GPO", "BitLocker", "GLPI", "MariaDB", "Apache", "RustDesk"],
+  "architecture": {
+    "schema": "parcus.svg",
+    "tableau_serveurs": [
+      { "nom": "SRV-AD-01", "os": "Windows Server 2025", "ip": "192.168.100.1", "roles": "AD DS, DNS, DHCP, GPO, BitLocker (clés dans l'AD)" },
+      { "nom": "SRV-LINUX-01", "os": "Ubuntu 24.04", "ip": "192.168.100.10", "roles": "GLPI, MariaDB, Apache, serveur RustDesk auto-hébergé" },
+      { "nom": "83 postes clients", "os": "Windows 11 Pro", "ip": "192.168.100.101 → .183", "roles": "Membres du domaine, agent GLPI, BitLocker" }
+    ]
+  },
+  "etapes": [
+    "Analyse de l'existant et du besoin : SLA, RGPD article 32, absence d'inventaire.",
+    "Étude comparative des solutions avec des matrices de scoring.",
+    "Planification (Gantt), schéma réseau et plan d'adressage.",
+    "Installation de SRV-AD-01 : AD DS, DNS, DHCP, OU pour 83 identités, GPO de sécurité.",
+    "BitLocker par GPO, avec sauvegarde des clés de récupération dans l'AD.",
+    "Installation de SRV-LINUX-01 : GLPI sur MariaDB et Apache, puis serveur RustDesk.",
+    "Déploiement de l'agent GLPI par GPO sur les 83 postes, pour un inventaire automatique.",
+    "Mise en place du workflow de tickets du helpdesk GLPI.",
+    "Chiffrage du budget et comparaison avec le devis du prestataire."
+  ],
+  "incidents": [],
+  "tests": [
+    "Ouverture de session d'un utilisateur du domaine et application des GPO vérifiée.",
+    "Clé de récupération BitLocker visible dans l'objet ordinateur de l'AD.",
+    "Remontée des postes dans l'inventaire GLPI après déploiement de l'agent.",
+    "Cycle complet d'un ticket GLPI : création, attribution, résolution."
+  ],
+  "resultats": [
+    "Budget d'internalisation de 10 750 € HT, contre un devis prestataire de 16 524 € TTC.",
+    "Briques open source sans coût de licence : GLPI, Ubuntu, RustDesk.",
+    "Note de 17,5/20 attribuée au binôme lors de l'évaluation par les pairs."
+  ],
+  "chiffres": [
+    { "valeur": "83", "libelle": "identités et postes gérés dans l'AD" },
+    { "valeur": "10 750 € HT", "libelle": "budget interne, contre 16 524 € TTC chez le prestataire" },
+    { "valeur": "17,5/20", "libelle": "évaluation par les pairs (binôme)" }
+  ],
+  "livrables": [
+    { "titre": "Dossier technique PARCUS", "fichier": "docs/parcus-dossier-technique.pdf", "type": "document" }
+  ],
+  "preuves": [
+    { "type": "schema", "fichier": "diagrams/parcus.svg", "legende": "Schéma de synthèse de l'architecture PARCUS.", "ce_que_ca_prouve": "Les rôles de chaque serveur et le plan d'adressage retenu.", "competence": "B1.1" },
+    { "type": "capture", "fichier": "parcus-ou-ad.webp", "legende": "Arborescence des OU dans Active Directory.", "ce_que_ca_prouve": "L'organisation des 83 identités et la base des GPO.", "competence": "B1.1" },
+    { "type": "capture", "fichier": "parcus-gpo-bitlocker.webp", "legende": "GPO de chiffrement BitLocker.", "ce_que_ca_prouve": "Le chiffrement est imposé par stratégie, pas poste par poste.", "competence": "B1.5" },
+    { "type": "capture", "fichier": "parcus-cles-bitlocker-ad.webp", "legende": "Clés de récupération BitLocker dans l'AD.", "ce_que_ca_prouve": "La continuité du service : une clé perdue reste récupérable.", "competence": "B1.1" },
+    { "type": "capture", "fichier": "parcus-inventaire-glpi.webp", "legende": "Inventaire GLPI alimenté par l'agent.", "ce_que_ca_prouve": "Le recensement automatique des ressources du parc.", "competence": "B1.1" },
+    { "type": "capture", "fichier": "parcus-ticket-glpi.webp", "legende": "Ticket traité dans le helpdesk GLPI.", "ce_que_ca_prouve": "La collecte, le suivi et l'orientation des demandes.", "competence": "B1.2" },
+    { "type": "capture", "fichier": "parcus-gantt.webp", "legende": "Diagramme de Gantt du projet.", "ce_que_ca_prouve": "La planification des activités et le suivi des écarts.", "competence": "B1.4" }
+  ],
+  "competences": [
+    { "code": "B1.1", "justification": "J'ai recensé le parc avec l'inventaire GLPI, géré les habilitations par OU et GPO, et sauvegardé les clés BitLocker dans l'AD pour garantir la continuité." },
+    { "code": "B1.2", "justification": "J'ai mis en place un helpdesk GLPI avec un workflow de tickets pour collecter, suivre et orienter les demandes." },
+    { "code": "B1.4", "justification": "En tant que chef de projet, j'ai planifié avec un Gantt, comparé les solutions par matrices de scoring et chiffré le budget." },
+    { "code": "B1.5", "justification": "J'ai déployé les services (AD, agent GLPI par GPO, RustDesk) et vérifié leur fonctionnement par des tests." }
+  ],
+  "statut_faits": {
+    "equipe.role_kerem": "a_confirmer",
+    "repartition": "a_confirmer",
+    "contribution_perso": "a_confirmer"
+  },
+  "notes_statut": {
+    "equipe.role_kerem": "Préciser la répartition exacte des tâches entre les deux membres du binôme.",
+    "repartition": "Remplir le tableau de répartition (qui a fait quoi).",
+    "contribution_perso": "Lister mes tâches techniques personnelles."
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "_aide": "Veille technologique (B1.6). Pour ajouter un article : copier un bloc dans 'articles', renseigner titre exact, source, date (AAAA-MM-JJ), url vérifiée, categorie, resume (2 phrases neutres), et rédiger synthese_perso. Ne jamais inventer un article.",
+  "sujet": "L'IA appliquée à l'administration et à la sécurisation des infrastructures",
+  "problematique": "Comment l'IA change-t-elle le travail de l'administrateur systèmes et réseaux : ce qu'elle automatise, ce qu'elle aide à détecter, et les nouvelles menaces qu'elle crée ?",
+  "methode": [
+    { "etape": "Sources", "detail": "Des sources institutionnelles, des éditeurs et la recherche, choisies pour leur fiabilité." },
+    { "etape": "Tri", "detail": "Je garde ce qui concerne l'administration et la sécurité des infrastructures." },
+    { "etape": "Lecture", "detail": "Je remonte toujours à la source primaire : avis officiel, billet de recherche, article arXiv." },
+    { "etape": "Synthèse", "detail": "Je rédige une synthèse personnelle : ce que ça change pour un administrateur." },
+    { "etape": "Publication", "detail": "La synthèse est publiée sur ce portfolio et datée." }
+  ],
+  "sources": [
+    { "nom": "CERT-FR", "url": "https://www.cert.ssi.gouv.fr/", "role": "Alertes et avis de sécurité officiels" },
+    { "nom": "ANSSI", "url": "https://cyber.gouv.fr/", "role": "Guides et recommandations de l'agence nationale" },
+    { "nom": "Cisco Talos", "url": "https://blog.talosintelligence.com/", "role": "Analyses de menaces d'un éditeur réseau" },
+    { "nom": "The Hacker News", "url": "https://thehackernews.com/", "role": "Actualité de la cybersécurité" },
+    { "nom": "Documentation Microsoft et pfSense", "url": "https://learn.microsoft.com/", "role": "Référence technique des produits que j'administre" },
+    { "nom": "Makale Radarı", "url": "https://makaleradar.mikail.net/", "role": "Radar hebdomadaire des publications de recherche en IA, avec lien vers l'article arXiv original. Projet de mon ancien tuteur de stage. Ses analyses sont générées par des agents IA : je remonte toujours à l'article source avant de m'en servir." }
+  ],
+  "outils": ["Flux RSS des sources", "Lecteur de flux", "Prise de notes structurée", "Ce portfolio pour publier les synthèses"],
+  "automatisation": {
+    "statut": "En conception",
+    "titre": "Projet d'automatisation de la veille",
+    "description": "Je conçois un pipeline qui collecterait les flux RSS de mes sources, ferait un premier tri par IA selon mon sujet, puis me proposerait les articles à lire. Il n'existe pas encore : c'est un projet, pas un outil en service.",
+    "etapes": ["Flux RSS", "Tri par IA", "Base de notes", "Lecture et synthèse par moi", "Publication"],
+    "objectifs": [
+      "Gagner du temps sur la collecte, sans déléguer la lecture ni la synthèse.",
+      "Garder la trace de la source primaire de chaque article.",
+      "Appliquer moi-même les principes de l'ANSSI sur les agents IA : droits limités, validation humaine avant publication."
+    ]
+  },
+  "categories": ["Menaces", "Défense", "Gouvernance", "Recherche", "Administration"],
+  "articles": [
+    {
+      "titre": "Beyond Traditional Attack Tools: Investigating the Network Behavior of AI-Driven Attacks",
+      "source": "Fortinet (blog)",
+      "date": "2026-12-09",
+      "url": "https://www.fortinet.com/blog/industry-trends/beyond-traditional-attack-tools-investigating-network-behavior-of-ai-driven-attacks",
+      "categorie": "Défense",
+      "resume": "Dans un lab Active Directory contrôlé, des chercheurs de Fortinet ont observé un agent IA qui écrit ses propres outils offensifs et ajuste sa méthode après un échec. Ils concluent que ces outils sur mesure ne sont pas plus difficiles à détecter et qu'il faut surveiller les comportements réseau, comme l'énumération LDAP.",
+      "synthese_perso": "[À RÉDIGER PAR KEREM]"
+    },
+    {
+      "titre": "IA et cryptographie : l'ANSSI appelle à accélérer la transition post-quantique",
+      "source": "Le Monde Informatique",
+      "date": "2026-12-04",
+      "url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/ia-et-cryptographie-l-anssi-maintient-le-cap-sur-2030",
+      "categorie": "Gouvernance",
+      "resume": "L'ANSSI estime que les progrès de l'IA en cryptographie ne constituent pas une menace opérationnelle immédiate. Elle maintient l'objectif d'une migration post-quantique des systèmes sensibles d'ici fin 2030 et recommande l'hybridation et la crypto-agilité.",
+      "synthese_perso": "[À RÉDIGER PAR KEREM]"
+    },
+    {
+      "titre": "Windows security at Ignite 2026: Start secure, protect what matters, prepare for AI",
+      "source": "Windows Experience Blog (Microsoft)",
+      "date": "2026-11-17",
+      "url": "https://blogs.windows.com/windowsexperience/2026/11/17/windows-security-at-ignite-2026-start-secure-protect-what-matters-prepare-for-ai/",
+      "categorie": "Administration",
+      "resume": "Microsoft étend Intune et Windows Autopatch à certains scénarios Windows Server, en préversion, pour gérer les serveurs avec les postes clients. Pour les agents IA, des conteneurs d'exécution permettent aux administrateurs de limiter leurs actions et leurs accès par stratégie.",
+      "synthese_perso": "[À RÉDIGER PAR KEREM]"
+    },
+    {
+      "titre": "Agents IA : pourquoi le dernier document de l'ANSSI concerne aussi les DPO",
+      "source": "Journal du Net",
+      "date": "2026-11-16",
+      "url": "https://www.journaldunet.com/intelligence-artificielle/1558011-agents-ia-pourquoi-le-dernier-document-de-l-anssi-concerne-aussi-les-dpo/",
+      "categorie": "Gouvernance",
+      "resume": "Cette chronique analyse « Sécuriser un système IA agentique », un document de deux pages publié par l'ANSSI le 30 octobre 2026 qui pose sept principes. On y trouve notamment la limitation des accès de l'agent, le classement des actions (autonome, validation humaine ou interdite) et un contrôle des autorisations placé hors du modèle.",
+      "synthese_perso": "[À RÉDIGER PAR KEREM]"
+    },
+    {
+      "titre": "Appraisal by AI: Model-driven victim prioritization in the VOLTA infostealer",
+      "source": "Cisco Talos",
+      "date": "2026-10-31",
+      "url": "https://blog.talosintelligence.com/appraisal-by-ai-model-driven-victim-prioritization-in-the-volta-infostealer/",
+      "categorie": "Menaces",
+      "resume": "Talos analyse VOLTA, un voleur d'informations pour Windows qui envoie les données dérobées à un modèle de langage commercial pour estimer la valeur de chaque victime. L'étape IA est facultative : sans clé d'API, le logiciel fonctionne comme un voleur d'informations classique.",
+      "synthese_perso": "[À RÉDIGER PAR KEREM]"
+    },
+    {
+      "titre": "Thinking in Graphs: Neo4j-Backed Exploit-Chain Reasoning for LLM Penetration-Testing Agents",
+      "source": "arXiv (2610.20902)",
+      "date": "2026-10-14",
+      "url": "https://arxiv.org/abs/2610.20902",
+      "categorie": "Recherche",
+      "resume": "L'article propose de stocker le raisonnement d'un agent de test d'intrusion dans un graphe Neo4j plutôt que dans du texte libre. Sur un environnement Active Directory synthétique, des failles moyennes prises une à une deviennent critiques une fois leur chemin d'attaque relié, mais les résultats sont des démonstrations, pas un banc d'essai formel.",
+      "synthese_perso": "[À RÉDIGER PAR KEREM]"
+    },
+    {
+      "titre": "The Closed Quorum: Inside the first reported autonomous AI C2 implant",
+      "source": "Cisco Talos",
+      "date": "2026-09-22",
+      "url": "https://blog.talosintelligence.com/the-closed-quorum-inside-the-first-reported-autonomous-ai-c2-implant/",
+      "categorie": "Menaces",
+      "resume": "Talos décrit CLOSEDQUORUM, un implant Windows qui confie ses décisions à plusieurs modèles de langage commerciaux qui « votent » sur l'action suivante. Le centre de commande et de contrôle humain est ainsi remplacé par des services d'IA publics.",
+      "synthese_perso": "[À RÉDIGER PAR KEREM]"
+    },
+    {
+      "titre": "AI agents breached 395 organizations using credentials your IAM policy still treats as human",
+      "source": "VentureBeat",
+      "date": "2026-09-16",
+      "url": "https://venturebeat.com/security/ai-agents-breached-395-organizations-using-credentials-your-iam-policy-still-treats-as-human",
+      "categorie": "Menaces",
+      "resume": "Selon des données de GreyNoise, un attaquant a piloté des centaines d'agents IA pour exploiter deux failles de PaperCut et compromettre 395 organisations, notamment en récupérant des identifiants de comptes de service Active Directory. L'article recommande d'inventorier les agents qui détiennent des identifiants et d'utiliser des jetons courts et limités.",
+      "synthese_perso": "[À RÉDIGER PAR KEREM]"
+    }
+  ],
+  "date_maj": "2026-12-15",
+  "statut_faits": {
+    "articles": "a_confirmer"
+  },
+  "notes_statut": {
+    "articles": "Articles sélectionnés et vérifiés le 15/12/2026. Relire chaque source et rédiger les synthèses personnelles avant l'épreuve."
+  }
+}
