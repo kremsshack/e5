@@ -139,8 +139,8 @@ node qa.mjs          # captures dans _qa/v2, utilise Microsoft Edge ; QA_CHANNEL
    git remote add origin https://github.com/kremsshack/e5.git
    git push -u origin main
    ```
-2. Sur GitHub : *Settings > Pages > Build and deployment > Source : GitHub Actions*.
-3. Le workflow `.github/workflows/pages.yml` construit le site, vérifie les liens et publie `/site` à chaque push.
+2. Sur GitHub, une seule fois : *Settings > Pages > Build and deployment > Source : Deploy from a branch*, puis *Branch : `gh-pages` / `(root)`* et *Save*. Laissez le champ *Custom domain* vide.
+3. Ensuite, à chaque `git push` sur `main`, le workflow `.github/workflows/pages.yml` vérifie les liens et recopie `/site` dans la branche `gh-pages`. Pensez à lancer `node build.mjs` et à commiter `site/` avant de pousser.
 4. Le site est en ligne sur `https://kremsshack.github.io/e5/`. Si l'URL est différente, mettez à jour `site_url` dans `profil.json` (la page 404 et la diapositive de conclusion s'en servent) et la cellule A5 dans `tools/tableau_synthese.py`.
 
 Le dossier `/site` est aussi commité : il est donc toujours prêt à copier sur une clé.

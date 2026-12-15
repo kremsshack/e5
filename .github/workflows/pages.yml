@@ -1,5 +1,6 @@
-# Construit le site à partir de /content et le publie sur GitHub Pages à chaque push sur main.
-name: Déployer le portfolio
+# À chaque push sur main : vérifie les liens du site, puis copie le dossier /site
+# dans la branche gh-pages, que GitHub Pages publie (Settings > Pages > Deploy from a branch > gh-pages).
+name: Publier le portfolio
 
 on:
   push:
@@ -7,36 +8,27 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
   group: pages
   cancel-in-progress: true
 
 jobs:
-  build:
+  publier:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Build
-        run: node build.mjs
       - name: Vérification des liens
         run: node check-links.mjs
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: site
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Mise à jour de la branche gh-pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git subtree split --prefix site -b gh-pages-auto
+          git push origin gh-pages-auto:gh-pages
