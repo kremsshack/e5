@@ -1,138 +1,173 @@
-/* theme.js */
-// Thème clair/sombre et mode projection (raccourci P). Le choix est mémorisé si le stockage est disponible.
+/* motion.js */
+// Kit de mouvement adapté du template Onda (8B, MIT) : mesure des boîtes en variables CSS,
+// classe is-in à l'arrivée, découpage des paragraphes en mots. Pas de lissage de la molette.
+// Ne s'active que si le navigateur gère animation-timeline et sans préférence de mouvement réduit ;
+// sinon la page reste dans sa mise en page finale, statique.
 (function () {
   'use strict';
   var root = document.documentElement;
-  function store(key, value) { try { localStorage.setItem(key, value); } catch (e) { /* stockage indisponible : sans effet */ } }
+  var live = window.matchMedia && matchMedia('(prefers-reduced-motion: no-preference)').matches &&
+    window.CSS && CSS.supports && CSS.supports('animation-timeline: view()') && CSS.supports('order: sibling-index()');
+  if (!live) return;
+  root.classList.add('motion');
 
-  var SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
-  var MOON = '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>';
+  var guard = function (name, fn) { try { fn(); } catch (e) { console.error('[motion] ' + name, e); } };
+  var box = function (el) {
+    var x = 0, y = 0, node = el;
+    while (node) { x += node.offsetLeft; y += node.offsetTop; node = node.offsetParent; }
+    return { x: x, y: y, w: el.offsetWidth, h: el.offsetHeight };
+  };
+  var measures = [];
+  var queued = false;
+  var remeasure = function () {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(function () { queued = false; measures.forEach(function (fn) { guard('mesure', fn); }); });
+  };
 
-  function syncButtons() {
-    var dark = root.dataset.theme !== 'light';
-    document.querySelectorAll('[data-action="theme"]').forEach(function (b) {
-      var svg = b.querySelector('svg');
-      if (svg) svg.innerHTML = dark ? SUN : MOON;
-      b.title = dark ? 'Passer au thème clair' : 'Passer au thème sombre';
-      var sr = b.querySelector('.sr');
-      if (sr) sr.textContent = b.title;
+  /* Mesure des éléments [data-8b-box="nom" | "nom@section" | "nom@html"] */
+  guard('box', function () {
+    var boxes = Array.prototype.slice.call(document.querySelectorAll('[data-8b-box]'));
+    measures.push(function () {
+      var writes = [], bases = new Map();
+      boxes.forEach(function (el) {
+        var section = el.closest('[data-8b-section]') || root;
+        if (!bases.has(section)) bases.set(section, box(section));
+        var own = box(el), base = bases.get(section);
+        var values = { x: own.x - base.x, y: own.y - base.y, px: own.x, py: own.y, w: own.w, h: own.h, cw: el.clientWidth, ch: el.clientHeight };
+        el.getAttribute('data-8b-box').trim().split(/\s+/).forEach(function (token) {
+          var parts = token.split('@');
+          var target = parts[1] === 'section' ? section : parts[1] === 'html' ? root : el;
+          Object.keys(values).forEach(function (k) {
+            var v = Math.round(values[k] * 100) / 100;
+            writes.push([target, '--' + parts[0] + '-' + k, v + 'px'], [target, '--' + parts[0] + '-' + k + '-n', String(v)]);
+          });
+        });
+      });
+      writes.forEach(function (w) { w[0].style.setProperty(w[1], w[2]); });
     });
-    var proj = root.classList.contains('projection');
-    document.querySelectorAll('[data-action="projection"]').forEach(function (b) {
-      b.setAttribute('aria-pressed', proj ? 'true' : 'false');
-    });
-  }
+  });
 
-  function toggleTheme() {
-    var next = root.dataset.theme === 'light' ? 'dark' : 'light';
-    root.dataset.theme = next;
-    store('ky-theme', next);
-    syncButtons();
+  /* Arrivée à l'écran : ajoute is-in */
+  guard('enter', function () {
+    var pending = Array.prototype.slice.call(document.querySelectorAll('[data-8b-motion]')).map(function (el) {
+      var at = parseFloat(el.getAttribute('data-8b-enter'));
+      return { el: el, y: 0, at: at >= 0 && at <= 100 ? at / 100 : 0.88 };
+    });
+    var checking = false;
+    var check = function () {
+      checking = false;
+      pending = pending.filter(function (item) {
+        var out = item.y >= scrollY + innerHeight * item.at;
+        if (!out) item.el.classList.add('is-in');
+        return out;
+      });
+    };
+    var queue = function () { if (!checking) { checking = true; requestAnimationFrame(check); } };
+    measures.push(function () { pending.forEach(function (item) { item.y = box(item.el).y; }); queue(); });
+    addEventListener('scroll', queue, { passive: true });
+  });
+
+  /* Découpage en mots pour l'effet « encre » */
+  guard('split', function () {
+    document.querySelectorAll('[data-8b-split="words"]').forEach(function (el) {
+      var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      var texts = [];
+      while (walker.nextNode()) texts.push(walker.currentNode);
+      var index = 0;
+      texts.forEach(function (node) {
+        var frag = document.createDocumentFragment();
+        node.data.split(/(\s+)/).forEach(function (piece) {
+          if (!piece) return;
+          if (/^\s+$/.test(piece)) { frag.append(piece); return; }
+          var w = document.createElement('span');
+          w.className = 'w';
+          w.textContent = piece;
+          w.style.setProperty('--i', index++);
+          frag.append(w);
+        });
+        node.replaceWith(frag);
+      });
+      el.querySelectorAll('.w').forEach(function (w) { w.style.setProperty('--n', index); });
+    });
+  });
+
+  new ResizeObserver(remeasure).observe(document.body);
+  if (document.fonts) document.fonts.ready.then(remeasure);
+  addEventListener('load', remeasure);
+  remeasure();
+})();
+
+/* theme.js */
+// Mode projection (raccourci P) : texte plus grand et gris renforcés pour le vidéoprojecteur.
+// Le choix est mémorisé si le stockage du navigateur est disponible.
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  function sync() {
+    var on = root.classList.contains('projection');
+    document.querySelectorAll('[data-action="projection"]').forEach(function (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
   }
-  function toggleProjection() {
+  function toggle() {
     var on = root.classList.toggle('projection');
-    store('ky-projection', on ? '1' : '0');
-    syncButtons();
+    try { localStorage.setItem('ky-projection', on ? '1' : '0'); } catch (e) { /* stockage indisponible */ }
+    sync();
   }
-
   document.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-action]');
-    if (!b) return;
-    if (b.dataset.action === 'theme') toggleTheme();
-    if (b.dataset.action === 'projection') toggleProjection();
+    var b = e.target.closest('[data-action="projection"]');
+    if (b) toggle();
   });
   document.addEventListener('keydown', function (e) {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     var t = e.target;
     if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-    if (e.key === 'p' || e.key === 'P') toggleProjection();
+    if (e.key === 'p' || e.key === 'P') toggle();
   });
-  syncButtons();
+  sync();
 })();
 
 /* nav.js */
-// Menu mobile, table des matières active, topologie interactive, lignes de matrice cliquables, apparition discrète.
+// Menu plein écran (popover, avec repli), sommaire actif, lignes de matrice cliquables, infobulles recalées.
 (function () {
   'use strict';
 
-  /* Menu mobile */
-  var toggle = document.querySelector('.menu-toggle');
-  var nav = document.getElementById('mainnav');
-  if (toggle && nav) {
-    var close = function (focusBack) {
-      nav.classList.remove('open');
-      toggle.setAttribute('aria-expanded', 'false');
-      if (focusBack) toggle.focus();
-    };
-    toggle.addEventListener('click', function () {
-      var open = nav.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      if (open) { var first = nav.querySelector('a'); if (first) first.focus(); }
+  /* Menu plein écran sur mobile : popover natif, repli par l'attribut hidden */
+  var menu = document.getElementById('menu');
+  if (menu && !('popover' in HTMLElement.prototype)) {
+    menu.removeAttribute('popover');
+    menu.hidden = true;
+    document.querySelectorAll('[popovertarget="menu"]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var open = menu.hidden;
+        menu.hidden = !open;
+        if (open) { var c = menu.querySelector('.menu__close'); if (c) c.focus(); }
+      });
     });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && nav.classList.contains('open')) close(true);
-    });
-    document.addEventListener('click', function (e) {
-      if (nav.classList.contains('open') && !nav.contains(e.target) && !toggle.contains(e.target)) close(false);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) menu.hidden = true; });
+  }
+  if (menu) {
+    menu.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { try { menu.hidePopover(); } catch (e) { menu.hidden = true; } });
     });
   }
 
-  /* Table des matières : section active */
+  /* Sommaire : section active */
   var tocLinks = document.querySelectorAll('.toc a');
   if (tocLinks.length && 'IntersectionObserver' in window) {
     var map = {};
     tocLinks.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (en.isIntersecting) {
-          tocLinks.forEach(function (a) { a.classList.remove('active'); });
-          var a = map[en.target.id];
-          if (a) a.classList.add('active');
-        }
+        if (!en.isIntersecting) return;
+        tocLinks.forEach(function (a) { a.classList.remove('active'); });
+        var a = map[en.target.id];
+        if (a) a.classList.add('active');
       });
     }, { rootMargin: '-20% 0px -70% 0px' });
     Object.keys(map).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
   }
 
-  /* Topologie : survol d'une compétence ou d'une réalisation */
-  var topo = document.querySelector('.topo');
-  if (topo) {
-    var edges = topo.querySelectorAll('.te');
-    var clear = function () {
-      topo.classList.remove('has-focus');
-      topo.querySelectorAll('.on').forEach(function (n) { n.classList.remove('on'); });
-    };
-    var light = function (attr, value) {
-      clear();
-      topo.classList.add('has-focus');
-      edges.forEach(function (e) {
-        if (e.getAttribute(attr) === value) {
-          e.classList.add('on');
-          var r = topo.querySelector('.tr[data-r="' + e.getAttribute('data-r') + '"]');
-          var c = topo.querySelector('.tc[data-c="' + e.getAttribute('data-c') + '"]');
-          if (r) r.classList.add('on');
-          if (c) c.classList.add('on');
-        }
-      });
-    };
-    topo.querySelectorAll('.tc').forEach(function (n) {
-      n.addEventListener('mouseenter', function () { light('data-c', n.getAttribute('data-c')); });
-    });
-    topo.querySelectorAll('.tr').forEach(function (n) {
-      n.addEventListener('mouseenter', function () { light('data-r', n.getAttribute('data-r')); });
-    });
-    topo.addEventListener('mouseleave', clear);
-    // Même retour visuel quand on parcourt la grille des compétences au clavier
-    document.querySelectorAll('.ccard a').forEach(function (a) {
-      var code = (a.querySelector('.ccard-code') || {}).textContent;
-      a.addEventListener('focus', function () { light('data-c', code); });
-      a.addEventListener('blur', clear);
-      a.addEventListener('mouseenter', function () { light('data-c', code); });
-      a.addEventListener('mouseleave', clear);
-    });
-  }
-
-  /* Infobulles des badges : recalées pour ne jamais sortir de l'écran */
+  /* Infobulles des badges : jamais hors de l'écran */
   var placeTip = function (e) {
     var tip = e.currentTarget.querySelector('.badge-tip');
     if (!tip) return;
@@ -156,20 +191,6 @@
       window.location.href = link.href;
     });
   });
-
-  /* Apparition discrète au défilement */
-  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var targets = document.querySelectorAll('main .block, main .dsec, main .stage');
-    var vh = window.innerHeight;
-    var rio = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add('in'); rio.unobserve(en.target); }
-      });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    targets.forEach(function (t) {
-      if (t.getBoundingClientRect().top > vh && !location.hash) { t.classList.add('reveal'); rio.observe(t); }
-    });
-  }
 })();
 
 /* filters.js */
@@ -265,9 +286,9 @@
   box.setAttribute('aria-labelledby', 'lb-caption');
   box.innerHTML =
     '<div class="lb-bar"><span class="lb-count" data-lb-count></span>' +
-    '<div class="lb-nav"><button type="button" class="lb-btn" data-lb="prev" aria-label="Image précédente">' + ICON('<path d="M15 6l-6 6 6 6"/>') + '</button>' +
-    '<button type="button" class="lb-btn" data-lb="next" aria-label="Image suivante">' + ICON('<path d="M9 6l6 6-6 6"/>') + '</button>' +
-    '<button type="button" class="lb-btn" data-lb="close" aria-label="Fermer">' + ICON('<path d="M6 6l12 12M18 6L6 18"/>') + '</button></div></div>' +
+    '<div class="lb-nav"><button type="button" class="m-icon" data-lb="prev" aria-label="Image précédente">' + ICON('<path d="M15 6l-6 6 6 6"/>') + '</button>' +
+    '<button type="button" class="m-icon" data-lb="next" aria-label="Image suivante">' + ICON('<path d="M9 6l6 6-6 6"/>') + '</button>' +
+    '<button type="button" class="m-icon" data-lb="close" aria-label="Fermer">' + ICON('<path d="M6 6l12 12M18 6L6 18"/>') + '</button></div></div>' +
     '<div class="lb-stage" data-lb-stage></div><p class="lb-caption" id="lb-caption" data-lb-caption></p>';
   document.body.appendChild(box);
 
