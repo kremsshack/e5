@@ -1,25 +1,88 @@
-// Diaporama E5 : navigation clavier/boutons, deep-link #n, plein écran (F), mode orateur (N) avec chronomètre.
+// Diaporama E5 : scène 1920×1080 mise à l'échelle, navigation clavier et boutons, lien profond #n,
+// plein écran (F), mode orateur (N) avec chronomètre (orange à 9:00, rouge à 10:00).
 (function () {
   'use strict';
-  var deck = document.getElementById('deck');
-  var slides = Array.prototype.slice.call(deck.querySelectorAll(':scope > .slide'));
+  var viewport = document.getElementById('viewport');
+  var stage = document.getElementById('deck');
+  var slides = Array.prototype.slice.call(stage.querySelectorAll(':scope > .slide'));
   var total = slides.length;
   var current = 0;
   var numEl = document.querySelector('[data-num]');
   var bar = document.querySelector('[data-progress]');
   var speaker = document.querySelector('.speaker');
   var notesBtn = document.querySelector('[data-go="notes"]');
-  var target = Number(deck.dataset.target) || 600;
+  var target = Number(stage.dataset.target) || 600;
 
-  /* Mise à l'échelle de la toile 1600×900 */
+  /* Mise à l'échelle uniforme de la scène (lettrage noir si le ratio diffère) */
   function fit() {
-    var r = deck.getBoundingClientRect();
-    var s = Math.min((r.width - 24) / 1600, (r.height - 24) / 900);
-    deck.style.setProperty('--s', Math.max(0.1, s).toFixed(4));
+    var w = viewport.clientWidth, h = viewport.clientHeight;
+    var s = Math.min(w / 1920, h / 1080);
+    var x = (w - 1920 * s) / 2, y = (h - 1080 * s) / 2;
+    stage.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')';
     var frame = speaker.querySelector('[data-next]');
-    if (frame && !speaker.hidden) frame.style.setProperty('--ns', (frame.clientWidth / 1600).toFixed(4));
+    if (!speaker.hidden) frame.style.setProperty('--ns', (frame.clientWidth / 1920).toFixed(4));
   }
   window.addEventListener('resize', fit);
+
+  /* Chronomètre */
+  var timerStarted = false, running = false, elapsed = 0, lastTick = 0, slideStart = Date.now();
+  var clock = document.querySelector('[data-clock]');
+  var timerBox = document.querySelector('.sp-timer');
+  var slideTime = document.querySelector('[data-slidetime]');
+  var advice = document.querySelector('[data-advice]');
+  var cumul = document.querySelector('[data-cumul-out]');
+  var toggleBtn = document.querySelector('[data-timer="toggle"]');
+  function fmt(sec) { sec = Math.max(0, Math.floor(sec)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); }
+  function startTimer() { timerStarted = true; running = true; lastTick = Date.now(); toggleBtn.textContent = 'Pause'; }
+  function tick() {
+    if (running) { var now = Date.now(); elapsed += (now - lastTick) / 1000; lastTick = now; }
+    clock.textContent = fmt(elapsed);
+    timerBox.classList.toggle('warn', elapsed >= target - 60 && elapsed < target);
+    timerBox.classList.toggle('over', elapsed >= target);
+    var st = (Date.now() - slideStart) / 1000;
+    slideTime.textContent = fmt(st);
+    slideTime.parentElement.classList.toggle('warn', st > (Number(slides[current].dataset.dur) || 0));
+  }
+  setInterval(tick, 250);
+  toggleBtn.addEventListener('click', function () {
+    if (!timerStarted) { startTimer(); return; }
+    running = !running; lastTick = Date.now();
+    toggleBtn.textContent = running ? 'Pause' : 'Reprendre';
+  });
+  document.querySelector('[data-timer="reset"]').addEventListener('click', function () {
+    elapsed = 0; timerStarted = false; running = false; slideStart = Date.now(); toggleBtn.textContent = 'Démarrer'; tick();
+  });
+
+  /* Mode orateur */
+  function renderSpeaker() {
+    if (speaker.hidden) return;
+    var s = slides[current];
+    speaker.querySelector('[data-notes]').innerHTML = s.querySelector('.notes').innerHTML;
+    advice.textContent = fmt(Number(s.dataset.dur) || 0);
+    cumul.textContent = fmt(Number(s.dataset.cumul) || 0);
+    var frame = speaker.querySelector('[data-next]');
+    frame.innerHTML = '';
+    var next = slides[current + 1];
+    if (next) {
+      var clone = next.cloneNode(true);
+      clone.removeAttribute('id');
+      clone.classList.add('active');
+      clone.setAttribute('aria-hidden', 'true');
+      clone.querySelectorAll('[id]').forEach(function (n) { n.removeAttribute('id'); });
+      clone.querySelectorAll('a, button').forEach(function (a) { a.setAttribute('tabindex', '-1'); });
+      frame.appendChild(clone);
+    } else {
+      frame.innerHTML = '<div class="sp-end">Dernière diapositive</div>';
+    }
+    fit();
+  }
+  function toggleNotes() {
+    speaker.hidden = !speaker.hidden;
+    document.body.classList.toggle('speaking', !speaker.hidden);
+    notesBtn.setAttribute('aria-pressed', speaker.hidden ? 'false' : 'true');
+    renderSpeaker();
+    fit();
+  }
 
   /* Navigation */
   function go(n, fromHash) {
@@ -37,92 +100,15 @@
     renderSpeaker();
   }
   slides.forEach(function (s) { s.setAttribute('aria-hidden', 'true'); });
-
-  function fromHash() {
-    var n = parseInt(String(location.hash).replace('#', '').replace(/^s/, ''), 10);
-    return isNaN(n) ? 0 : n - 1;
-  }
+  function fromHash() { var n = parseInt(String(location.hash).replace('#', '').replace(/^s/, ''), 10); return isNaN(n) ? 0 : n - 1; }
   window.addEventListener('hashchange', function () { var n = fromHash(); if (n !== current) go(n, true); });
 
-  /* Chronomètre */
-  var timerStarted = false;
-  var running = false;
-  var elapsed = 0;
-  var lastTick = 0;
-  var slideStart = Date.now();
-  var clock = document.querySelector('[data-clock]');
-  var timerBox = document.querySelector('.sp-timer');
-  var slideTime = document.querySelector('[data-slidetime]');
-  var advice = document.querySelector('[data-advice]');
-  var cumul = document.querySelector('[data-cumul-out]');
-  var toggleBtn = document.querySelector('[data-timer="toggle"]');
-
-  function fmt(sec) { sec = Math.max(0, Math.floor(sec)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); }
-  function startTimer() { timerStarted = true; running = true; lastTick = Date.now(); toggleBtn.textContent = 'Pause'; }
-  function tick() {
-    if (running) { var now = Date.now(); elapsed += (now - lastTick) / 1000; lastTick = now; }
-    clock.textContent = fmt(elapsed);
-    timerBox.classList.toggle('warn', elapsed >= target - 60 && elapsed < target);
-    timerBox.classList.toggle('over', elapsed >= target);
-    var st = (Date.now() - slideStart) / 1000;
-    var dur = Number(slides[current].dataset.dur) || 0;
-    slideTime.textContent = fmt(st);
-    slideTime.parentElement.classList.toggle('warn', st > dur);
-  }
-  setInterval(tick, 250);
-  toggleBtn.addEventListener('click', function () {
-    if (!timerStarted) { startTimer(); return; }
-    running = !running;
-    lastTick = Date.now();
-    toggleBtn.textContent = running ? 'Pause' : 'Reprendre';
-  });
-  document.querySelector('[data-timer="reset"]').addEventListener('click', function () {
-    elapsed = 0; timerStarted = false; running = false; slideStart = Date.now(); toggleBtn.textContent = 'Démarrer'; tick();
-  });
-
-  /* Mode orateur */
-  function renderSpeaker() {
-    if (speaker.hidden) return;
-    var s = slides[current];
-    speaker.querySelector('[data-notes]').innerHTML = s.querySelector('.notes').innerHTML;
-    advice.textContent = fmt(Number(s.dataset.dur) || 0);
-    cumul.textContent = 'fin à ' + fmt(Number(s.dataset.cumul) || 0);
-    var frame = speaker.querySelector('[data-next]');
-    frame.innerHTML = '';
-    var next = slides[current + 1];
-    if (next) {
-      var clone = next.cloneNode(true);
-      clone.removeAttribute('id');
-      clone.classList.add('active');
-      clone.removeAttribute('aria-hidden');
-      clone.setAttribute('aria-hidden', 'true');
-      clone.querySelectorAll('a, button').forEach(function (a) { a.setAttribute('tabindex', '-1'); });
-      frame.appendChild(clone);
-    } else {
-      frame.innerHTML = '<div class="sp-end">Dernière diapositive</div>';
-    }
-    fit();
-  }
-  function toggleNotes() {
-    speaker.hidden = !speaker.hidden;
-    document.body.classList.toggle('speaking', !speaker.hidden);
-    notesBtn.setAttribute('aria-pressed', speaker.hidden ? 'false' : 'true');
-    if (!timerStarted) toggleBtn.textContent = 'Démarrer';
-    renderSpeaker();
-    fit();
-  }
-
-  /* Plein écran */
   function toggleFull() {
-    try {
-      if (document.fullscreenElement) document.exitFullscreen();
-      else document.documentElement.requestFullscreen();
-    } catch (e) { /* non disponible */ }
+    try { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); } catch (e) { /* non disponible */ }
   }
-
   document.addEventListener('keydown', function (e) {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
-    if (e.target.closest && e.target.closest('button') && (e.key === ' ' || e.key === 'Enter')) return;
+    if (e.target.closest && e.target.closest('button, a') && (e.key === ' ' || e.key === 'Enter')) return;
     switch (e.key) {
       case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': e.preventDefault(); go(current + 1); break;
       case 'ArrowLeft': case 'ArrowUp': case 'PageUp': e.preventDefault(); go(current - 1); break;
@@ -138,10 +124,9 @@
   notesBtn.addEventListener('click', toggleNotes);
   document.querySelector('[data-go="full"]').addEventListener('click', toggleFull);
 
-  /* Glisser sur écran tactile */
   var tx = null;
-  deck.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
-  deck.addEventListener('touchend', function (e) {
+  viewport.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
+  viewport.addEventListener('touchend', function (e) {
     if (tx === null) return;
     var d = tx - e.changedTouches[0].clientX;
     if (Math.abs(d) > 50) go(current + (d > 0 ? 1 : -1));

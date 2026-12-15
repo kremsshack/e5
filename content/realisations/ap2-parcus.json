@@ -4,103 +4,277 @@
   "vedette": true,
   "titre": "PARCUS",
   "sous_titre": "Internalisation du système d'information (AP2)",
-  "resume": "Reprendre en main un SI 100 % externalisé : 83 identités dans l'AD, BitLocker, inventaire et helpdesk GLPI, prise en main à distance auto-hébergée.",
+  "resume": "Reprendre en main un SI 100 % externalisé : domaine Active Directory, BitLocker, inventaire et helpdesk GLPI, prise en main à distance auto-hébergée. Ma partie : le serveur Linux, GLPI et son intégration à l'AD, RustDesk.",
   "categorie": "formation",
   "cadre": "Atelier de professionnalisation 2 (AP2), Groupe Charlie",
-  "periode": { "debut": "12/03/2026", "fin": "26/06/2026", "statut": "termine" },
-  "contexte": "PARCUS est une société de gestion de stationnement de l'Eurométropole de Strasbourg qui compte 83 collaborateurs. Son système d'information est entièrement externalisé.",
+  "periode": {
+    "debut": "12/03/2026",
+    "fin": "26/06/2026",
+    "statut": "termine"
+  },
+  "contexte": "PARCUS est une société de gestion de stationnement de l'Eurométropole de Strasbourg qui compte 83 collaborateurs, sur un parc 100 % Windows 11 Pro. Son système d'information est entièrement externalisé. Le projet a été maquetté en environnement virtualisé (domaine PARCUS.LOCAL, réseau 192.168.100.0/24).",
   "besoin": "Les délais d'intervention du prestataire (SLA) ne conviennent pas, la prise en main à distance n'est pas conforme au RGPD (article 32) et l'entreprise n'a aucune visibilité sur son parc. Elle veut internaliser son SI à un coût maîtrisé.",
   "objectifs": [
     "Centraliser les identités et les postes dans un domaine Active Directory.",
-    "Chiffrer les postes et sauvegarder les clés de récupération.",
+    "Chiffrer les postes et sauvegarder les clés de récupération dans l'AD.",
     "Inventorier automatiquement le parc et traiter les demandes avec un helpdesk.",
-    "Assurer une assistance à distance conforme au RGPD.",
+    "Assurer une assistance à distance conforme au RGPD, sans flux sortant vers Internet.",
     "Chiffrer le projet et le comparer au devis du prestataire."
   ],
   "equipe": {
     "taille": 2,
-    "membres": ["Arthur Simon"],
+    "membres": [
+      "Arthur Simon"
+    ],
     "afficher_noms": true,
-    "role_kerem": "Chef de projet"
+    "role_kerem": "Chef de projet, responsable du serveur Linux, de GLPI et de RustDesk"
   },
   "contribution_perso": [
-    "Pilotage du projet en tant que chef de projet : planning (Gantt), coordination du binôme et suivi des livrables.",
-    "[À COMPLÉTER : tâches techniques que j'ai réalisées moi-même (ex. AD, GPO, BitLocker, GLPI, RustDesk)]",
-    "[À COMPLÉTER : parties du dossier écrites par moi (étude comparative, budget, schéma)]"
+    "Chef de projet : organisation du travail, répartition des briques entre Arthur et moi, coordination des points communs (LDAPS, agent GLPI, BitLocker) et suivi des livrables.",
+    "Installation et sécurisation de SRV-LINUX-01 (Ubuntu Server 24.04) : IP fixe, stack Apache, MariaDB et PHP, UFW en refus par défaut, fail2ban sur Apache, pas de connexion root en SSH.",
+    "Installation et configuration de GLPI 10 : base MariaDB, VirtualHost Apache, entités, profils et catégories de tickets.",
+    "Intégration de GLPI à l'Active Directory en LDAPS et import des utilisateurs du domaine, en coordination avec Arthur pour les informations du contrôleur de domaine.",
+    "Fourniture du paquet MSI et de la configuration de l'agent GLPI, déployé par GPO par Arthur ; inventaire remonté dans GLPI.",
+    "Serveur RustDesk auto-hébergé (hbbs et hbbr) en services systemd, ports 21115 à 21118 ouverts dans UFW, flux limités au réseau local.",
+    "Rédaction de la documentation technique de mes briques (Livrable 2), avec Arthur pour le reste du dossier."
   ],
   "repartition": [
-    { "tache": "Pilotage, planning (Gantt)", "kerem": "[À COMPLÉTER]", "binome": "[À COMPLÉTER]" },
-    { "tache": "Active Directory, OU et GPO", "kerem": "[À COMPLÉTER]", "binome": "[À COMPLÉTER]" },
-    { "tache": "BitLocker et sauvegarde des clés", "kerem": "[À COMPLÉTER]", "binome": "[À COMPLÉTER]" },
-    { "tache": "Serveur Linux : GLPI, MariaDB, Apache", "kerem": "[À COMPLÉTER]", "binome": "[À COMPLÉTER]" },
-    { "tache": "RustDesk auto-hébergé", "kerem": "[À COMPLÉTER]", "binome": "[À COMPLÉTER]" },
-    { "tache": "Étude comparative et matrices de scoring", "kerem": "[À COMPLÉTER]", "binome": "[À COMPLÉTER]" },
-    { "tache": "Budget, schéma réseau, plan d'adressage", "kerem": "[À COMPLÉTER]", "binome": "[À COMPLÉTER]" }
+    {
+      "tache": "Organisation, répartition et coordination du binôme",
+      "kerem": "Réalisé",
+      "binome": "—"
+    },
+    {
+      "tache": "Windows Server 2025, AD DS, DNS, DHCP, OU et utilisateurs",
+      "kerem": "—",
+      "binome": "Réalisé"
+    },
+    {
+      "tache": "GPO de sécurité (mots de passe, verrouillage, USB, logiciels)",
+      "kerem": "—",
+      "binome": "Réalisé"
+    },
+    {
+      "tache": "BitLocker par GPO et clés dans l'AD",
+      "kerem": "Appui",
+      "binome": "Réalisé"
+    },
+    {
+      "tache": "Serveur Ubuntu : Apache, MariaDB, PHP, UFW, fail2ban",
+      "kerem": "Réalisé",
+      "binome": "—"
+    },
+    {
+      "tache": "GLPI 10, intégration LDAPS à l'AD, import des utilisateurs",
+      "kerem": "Réalisé",
+      "binome": "Infos du DC"
+    },
+    {
+      "tache": "Agent GLPI déployé par GPO",
+      "kerem": "MSI et configuration",
+      "binome": "Création de la GPO"
+    },
+    {
+      "tache": "RustDesk auto-hébergé",
+      "kerem": "Réalisé",
+      "binome": "—"
+    },
+    {
+      "tache": "Livrable 1 (étude, matrices de scoring, budget, Gantt) et oraux",
+      "kerem": "Partagé",
+      "binome": "Partagé"
+    },
+    {
+      "tache": "Documentation technique (Livrable 2)",
+      "kerem": "Mes briques",
+      "binome": "Ses briques"
+    }
   ],
-  "environnement": ["Windows Server 2025", "Ubuntu Server 24.04", "Windows 11 Pro (83 postes)", "Réseau 192.168.100.0/24"],
-  "technologies": ["AD DS", "DNS", "DHCP", "GPO", "BitLocker", "GLPI", "MariaDB", "Apache", "RustDesk"],
+  "environnement": [
+    "Windows Server 2025 (contrôleur de domaine)",
+    "Ubuntu Server 24.04 LTS",
+    "Windows 11 Pro",
+    "Réseau 192.168.100.0/24, domaine PARCUS.LOCAL",
+    "Maquette virtualisée sous VMware"
+  ],
+  "technologies": [
+    "Ubuntu Server",
+    "Apache",
+    "MariaDB",
+    "PHP",
+    "GLPI 10",
+    "LDAPS",
+    "AD CS",
+    "UFW",
+    "fail2ban",
+    "RustDesk",
+    "AD DS",
+    "GPO",
+    "BitLocker"
+  ],
   "architecture": {
     "schema": "parcus.svg",
     "tableau_serveurs": [
-      { "nom": "SRV-AD-01", "os": "Windows Server 2025", "ip": "192.168.100.1", "roles": "AD DS, DNS, DHCP, GPO, BitLocker (clés dans l'AD)" },
-      { "nom": "SRV-LINUX-01", "os": "Ubuntu 24.04", "ip": "192.168.100.10", "roles": "GLPI, MariaDB, Apache, serveur RustDesk auto-hébergé" },
-      { "nom": "83 postes clients", "os": "Windows 11 Pro", "ip": "192.168.100.101 → .183", "roles": "Membres du domaine, agent GLPI, BitLocker" }
+      {
+        "nom": "SRV-AD-01",
+        "os": "Windows Server 2025",
+        "ip": "192.168.100.1",
+        "roles": "AD DS, DNS, DHCP, GPO, BitLocker (clés dans l'AD), AD CS pour LDAPS"
+      },
+      {
+        "nom": "SRV-LINUX-01",
+        "os": "Ubuntu 24.04 LTS",
+        "ip": "192.168.100.103",
+        "roles": "GLPI 10, MariaDB, Apache, serveur RustDesk auto-hébergé"
+      },
+      {
+        "nom": "CLT-WIN11-xx",
+        "os": "Windows 11 Pro",
+        "ip": "192.168.100.101 → .183",
+        "roles": "Postes du domaine, agent GLPI, BitLocker (validé sur un poste de test en maquette)"
+      }
     ]
   },
   "etapes": [
-    "Analyse de l'existant et du besoin : SLA, RGPD article 32, absence d'inventaire.",
-    "Étude comparative des solutions avec des matrices de scoring.",
-    "Planification (Gantt), schéma réseau et plan d'adressage.",
-    "Installation de SRV-AD-01 : AD DS, DNS, DHCP, OU pour 83 identités, GPO de sécurité.",
-    "BitLocker par GPO, avec sauvegarde des clés de récupération dans l'AD.",
-    "Installation de SRV-LINUX-01 : GLPI sur MariaDB et Apache, puis serveur RustDesk.",
-    "Déploiement de l'agent GLPI par GPO sur les 83 postes, pour un inventaire automatique.",
-    "Mise en place du workflow de tickets du helpdesk GLPI.",
-    "Chiffrage du budget et comparaison avec le devis du prestataire."
+    "Analyse de l'existant et du besoin : SLA, RGPD article 32, absence d'inventaire (Livrable 1).",
+    "Étude comparative des solutions avec des matrices de scoring : AD plutôt qu'OpenLDAP ou Samba4, GLPI plutôt que Snipe-IT ou OCS, RustDesk plutôt que TeamViewer.",
+    "Planification (Gantt), schéma réseau, plan d'adressage et budget, puis oral 1.",
+    "Mise en place du contrôleur de domaine et des GPO (Arthur).",
+    "Installation et sécurisation de SRV-LINUX-01, puis de GLPI (moi).",
+    "Intégration GLPI ↔ AD en LDAPS et import des utilisateurs (moi).",
+    "Déploiement de l'agent GLPI par GPO et remontée de l'inventaire (travail commun).",
+    "Serveur RustDesk auto-hébergé et tests de prise en main (moi).",
+    "Documentation technique, plan de tests et démonstration (Livrable 2)."
   ],
-  "incidents": [],
+  "incidents": [
+    {
+      "titre": "Liaison LDAP refusée entre GLPI et l'AD",
+      "symptome": "La connexion de GLPI à l'annuaire échouait : Windows Server 2025 exige la signature LDAP.",
+      "diagnostic": "[À COMPLÉTER : message exact et démarche]",
+      "commandes": [],
+      "cause": "Le contrôleur de domaine refuse les liaisons LDAP non signées.",
+      "solution": "Passage en LDAPS : GPO sur la signature LDAP et certificat délivré par AD CS.",
+      "verification": "Connexion LDAPS opérationnelle et import des utilisateurs du domaine dans GLPI."
+    },
+    {
+      "titre": "Filtre LDAP corrompu dans la base GLPI",
+      "symptome": "[À COMPLÉTER : comportement observé dans GLPI]",
+      "diagnostic": "[À COMPLÉTER : comment le problème a été repéré]",
+      "commandes": [],
+      "cause": "Filtre de l'annuaire LDAP enregistré de façon corrompue dans la base MariaDB de GLPI.",
+      "solution": "Correction directe en SQL dans la base de GLPI.",
+      "verification": "[À COMPLÉTER]"
+    }
+  ],
   "tests": [
-    "Ouverture de session d'un utilisateur du domaine et application des GPO vérifiée.",
-    "Clé de récupération BitLocker visible dans l'objet ordinateur de l'AD.",
-    "Remontée des postes dans l'inventaire GLPI après déploiement de l'agent.",
-    "Cycle complet d'un ticket GLPI : création, attribution, résolution."
+    "Ouverture de session d'un utilisateur du domaine sur un poste de test.",
+    "Connexion LDAPS et import des utilisateurs de l'AD dans GLPI.",
+    "Remontée de l'inventaire de SRV-AD-01 dans GLPI via l'agent.",
+    "Prise en main RustDesk d'un poste du domaine via le serveur interne, avec consentement de l'utilisateur : terminée et testée avant la démonstration.",
+    "[À COMPLÉTER : cycle complet d'un ticket GLPI]"
   ],
   "resultats": [
     "Budget d'internalisation de 10 750 € HT, contre un devis prestataire de 16 524 € TTC.",
     "Briques open source sans coût de licence : GLPI, Ubuntu, RustDesk.",
-    "Note de 17,5/20 attribuée au binôme lors de l'évaluation par les pairs."
+    "Note de 17,5/20 au Livrable 1 et à l'oral 1 (évaluation par les pairs).",
+    "Retour du formateur intégré : objectifs mesurables, schéma avec switch et noms d'hôtes, coût du matériel, Gantt daté avec ressources."
   ],
   "chiffres": [
-    { "valeur": "83", "libelle": "identités et postes gérés dans l'AD" },
-    { "valeur": "10 750 € HT", "libelle": "budget interne, contre 16 524 € TTC chez le prestataire" },
-    { "valeur": "17,5/20", "libelle": "évaluation par les pairs (binôme)" }
+    {
+      "valeur": "83",
+      "libelle": "postes et identités prévus dans l'architecture"
+    },
+    {
+      "valeur": "10 750 € HT",
+      "libelle": "budget interne, contre 16 524 € TTC chez le prestataire"
+    },
+    {
+      "valeur": "17,5/20",
+      "libelle": "évaluation par les pairs (binôme)"
+    }
   ],
   "livrables": [
-    { "titre": "Dossier technique PARCUS", "fichier": "docs/parcus-dossier-technique.pdf", "type": "document" }
+    {
+      "titre": "Dossier technique PARCUS",
+      "fichier": "docs/parcus-dossier-technique.pdf",
+      "type": "document"
+    }
   ],
   "preuves": [
-    { "type": "schema", "fichier": "diagrams/parcus.svg", "legende": "Schéma de synthèse de l'architecture PARCUS.", "ce_que_ca_prouve": "Les rôles de chaque serveur et le plan d'adressage retenu.", "competence": "B1.1" },
-    { "type": "capture", "fichier": "parcus-ou-ad.webp", "legende": "Arborescence des OU dans Active Directory.", "ce_que_ca_prouve": "L'organisation des 83 identités et la base des GPO.", "competence": "B1.1" },
-    { "type": "capture", "fichier": "parcus-gpo-bitlocker.webp", "legende": "GPO de chiffrement BitLocker.", "ce_que_ca_prouve": "Le chiffrement est imposé par stratégie, pas poste par poste.", "competence": "B1.5" },
-    { "type": "capture", "fichier": "parcus-cles-bitlocker-ad.webp", "legende": "Clés de récupération BitLocker dans l'AD.", "ce_que_ca_prouve": "La continuité du service : une clé perdue reste récupérable.", "competence": "B1.1" },
-    { "type": "capture", "fichier": "parcus-inventaire-glpi.webp", "legende": "Inventaire GLPI alimenté par l'agent.", "ce_que_ca_prouve": "Le recensement automatique des ressources du parc.", "competence": "B1.1" },
-    { "type": "capture", "fichier": "parcus-ticket-glpi.webp", "legende": "Ticket traité dans le helpdesk GLPI.", "ce_que_ca_prouve": "La collecte, le suivi et l'orientation des demandes.", "competence": "B1.2" },
-    { "type": "capture", "fichier": "parcus-gantt.webp", "legende": "Diagramme de Gantt du projet.", "ce_que_ca_prouve": "La planification des activités et le suivi des écarts.", "competence": "B1.4" }
+    {
+      "type": "schema",
+      "fichier": "diagrams/parcus.svg",
+      "legende": "Schéma de synthèse de l'architecture PARCUS.",
+      "ce_que_ca_prouve": "Les rôles de chaque serveur et le plan d'adressage retenu.",
+      "competence": "B1.1"
+    },
+    {
+      "type": "capture",
+      "fichier": "parcus-ufw-status.webp",
+      "legende": "Règles UFW de SRV-LINUX-01 (refus par défaut, ports ouverts).",
+      "ce_que_ca_prouve": "La sécurisation du serveur dont j'étais responsable.",
+      "competence": "B1.1"
+    },
+    {
+      "type": "capture",
+      "fichier": "parcus-glpi-ldaps.webp",
+      "legende": "Annuaire LDAPS configuré dans GLPI.",
+      "ce_que_ca_prouve": "L'intégration de GLPI à l'Active Directory.",
+      "competence": "B1.5"
+    },
+    {
+      "type": "capture",
+      "fichier": "parcus-inventaire-glpi.webp",
+      "legende": "Inventaire GLPI alimenté par l'agent.",
+      "ce_que_ca_prouve": "Le recensement automatique des ressources du parc.",
+      "competence": "B1.1"
+    },
+    {
+      "type": "capture",
+      "fichier": "parcus-ticket-glpi.webp",
+      "legende": "Ticket traité dans le helpdesk GLPI.",
+      "ce_que_ca_prouve": "La collecte, le suivi et l'orientation des demandes.",
+      "competence": "B1.2"
+    },
+    {
+      "type": "capture",
+      "fichier": "parcus-rustdesk.webp",
+      "legende": "Session RustDesk vers un poste du domaine via le serveur interne.",
+      "ce_que_ca_prouve": "Une assistance à distance conforme au RGPD, sans flux externe.",
+      "competence": "B1.5"
+    },
+    {
+      "type": "capture",
+      "fichier": "parcus-gantt.webp",
+      "legende": "Diagramme de Gantt du projet.",
+      "ce_que_ca_prouve": "La planification des activités et le suivi des écarts.",
+      "competence": "B1.4"
+    }
   ],
   "competences": [
-    { "code": "B1.1", "justification": "J'ai recensé le parc avec l'inventaire GLPI, géré les habilitations par OU et GPO, et sauvegardé les clés BitLocker dans l'AD pour garantir la continuité." },
-    { "code": "B1.2", "justification": "J'ai mis en place un helpdesk GLPI avec un workflow de tickets pour collecter, suivre et orienter les demandes." },
-    { "code": "B1.4", "justification": "En tant que chef de projet, j'ai planifié avec un Gantt, comparé les solutions par matrices de scoring et chiffré le budget." },
-    { "code": "B1.5", "justification": "J'ai déployé les services (AD, agent GLPI par GPO, RustDesk) et vérifié leur fonctionnement par des tests." }
+    {
+      "code": "B1.1",
+      "justification": "J'ai mis en place l'inventaire automatique du parc dans GLPI et sécurisé le serveur Linux (UFW, fail2ban)."
+    },
+    {
+      "code": "B1.2",
+      "justification": "J'ai configuré le helpdesk GLPI (catégories, profils) pour collecter, suivre et orienter les demandes, et résolu les incidents de liaison LDAP."
+    },
+    {
+      "code": "B1.4",
+      "justification": "En tant que chef de projet, j'ai organisé et réparti le travail du binôme, planifié avec un Gantt, comparé les solutions par matrices de scoring et intégré le retour du formateur."
+    },
+    {
+      "code": "B1.5",
+      "justification": "J'ai déployé GLPI intégré à l'AD et un serveur RustDesk, et vérifié leur fonctionnement par des tests."
+    }
   ],
   "statut_faits": {
-    "equipe.role_kerem": "a_confirmer",
-    "repartition": "a_confirmer",
-    "contribution_perso": "a_confirmer"
+    "periode": "a_confirmer",
+    "incidents": "a_confirmer"
   },
   "notes_statut": {
-    "equipe.role_kerem": "Préciser la répartition exacte des tâches entre les deux membres du binôme.",
-    "repartition": "Remplir le tableau de répartition (qui a fait quoi).",
-    "contribution_perso": "Lister mes tâches techniques personnelles."
+    "periode": "Dates précises (12/03 → 26/06/2026) à vérifier sur un document.",
+    "incidents": "Incidents tirés de mon CR du 23/04/2026 : compléter le message exact et la démarche."
   }
 }

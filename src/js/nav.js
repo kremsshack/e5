@@ -1,85 +1,44 @@
-// Menu mobile, table des matières active, topologie interactive, lignes de matrice cliquables, apparition discrète.
+// Menu plein écran (popover, avec repli), sommaire actif, lignes de matrice cliquables, infobulles recalées.
 (function () {
   'use strict';
 
-  /* Menu mobile */
-  var toggle = document.querySelector('.menu-toggle');
-  var nav = document.getElementById('mainnav');
-  if (toggle && nav) {
-    var close = function (focusBack) {
-      nav.classList.remove('open');
-      toggle.setAttribute('aria-expanded', 'false');
-      if (focusBack) toggle.focus();
-    };
-    toggle.addEventListener('click', function () {
-      var open = nav.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      if (open) { var first = nav.querySelector('a'); if (first) first.focus(); }
+  /* Menu plein écran sur mobile : popover natif, repli par l'attribut hidden */
+  var menu = document.getElementById('menu');
+  if (menu && !('popover' in HTMLElement.prototype)) {
+    menu.removeAttribute('popover');
+    menu.hidden = true;
+    document.querySelectorAll('[popovertarget="menu"]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var open = menu.hidden;
+        menu.hidden = !open;
+        if (open) { var c = menu.querySelector('.menu__close'); if (c) c.focus(); }
+      });
     });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && nav.classList.contains('open')) close(true);
-    });
-    document.addEventListener('click', function (e) {
-      if (nav.classList.contains('open') && !nav.contains(e.target) && !toggle.contains(e.target)) close(false);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) menu.hidden = true; });
+  }
+  if (menu) {
+    menu.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { try { menu.hidePopover(); } catch (e) { menu.hidden = true; } });
     });
   }
 
-  /* Table des matières : section active */
+  /* Sommaire : section active */
   var tocLinks = document.querySelectorAll('.toc a');
   if (tocLinks.length && 'IntersectionObserver' in window) {
     var map = {};
     tocLinks.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (en.isIntersecting) {
-          tocLinks.forEach(function (a) { a.classList.remove('active'); });
-          var a = map[en.target.id];
-          if (a) a.classList.add('active');
-        }
+        if (!en.isIntersecting) return;
+        tocLinks.forEach(function (a) { a.classList.remove('active'); });
+        var a = map[en.target.id];
+        if (a) a.classList.add('active');
       });
     }, { rootMargin: '-20% 0px -70% 0px' });
     Object.keys(map).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
   }
 
-  /* Topologie : survol d'une compétence ou d'une réalisation */
-  var topo = document.querySelector('.topo');
-  if (topo) {
-    var edges = topo.querySelectorAll('.te');
-    var clear = function () {
-      topo.classList.remove('has-focus');
-      topo.querySelectorAll('.on').forEach(function (n) { n.classList.remove('on'); });
-    };
-    var light = function (attr, value) {
-      clear();
-      topo.classList.add('has-focus');
-      edges.forEach(function (e) {
-        if (e.getAttribute(attr) === value) {
-          e.classList.add('on');
-          var r = topo.querySelector('.tr[data-r="' + e.getAttribute('data-r') + '"]');
-          var c = topo.querySelector('.tc[data-c="' + e.getAttribute('data-c') + '"]');
-          if (r) r.classList.add('on');
-          if (c) c.classList.add('on');
-        }
-      });
-    };
-    topo.querySelectorAll('.tc').forEach(function (n) {
-      n.addEventListener('mouseenter', function () { light('data-c', n.getAttribute('data-c')); });
-    });
-    topo.querySelectorAll('.tr').forEach(function (n) {
-      n.addEventListener('mouseenter', function () { light('data-r', n.getAttribute('data-r')); });
-    });
-    topo.addEventListener('mouseleave', clear);
-    // Même retour visuel quand on parcourt la grille des compétences au clavier
-    document.querySelectorAll('.ccard a').forEach(function (a) {
-      var code = (a.querySelector('.ccard-code') || {}).textContent;
-      a.addEventListener('focus', function () { light('data-c', code); });
-      a.addEventListener('blur', clear);
-      a.addEventListener('mouseenter', function () { light('data-c', code); });
-      a.addEventListener('mouseleave', clear);
-    });
-  }
-
-  /* Infobulles des badges : recalées pour ne jamais sortir de l'écran */
+  /* Infobulles des badges : jamais hors de l'écran */
   var placeTip = function (e) {
     var tip = e.currentTarget.querySelector('.badge-tip');
     if (!tip) return;
@@ -103,18 +62,4 @@
       window.location.href = link.href;
     });
   });
-
-  /* Apparition discrète au défilement */
-  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var targets = document.querySelectorAll('main .block, main .dsec, main .stage');
-    var vh = window.innerHeight;
-    var rio = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add('in'); rio.unobserve(en.target); }
-      });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    targets.forEach(function (t) {
-      if (t.getBoundingClientRect().top > vh && !location.hash) { t.classList.add('reveal'); rio.observe(t); }
-    });
-  }
 })();

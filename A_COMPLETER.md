@@ -1,11 +1,11 @@
 # À compléter
 
-> Fichier généré par `node build.mjs` le 15/12/2026 15:14:14. Ne pas modifier à la main : corrige le contenu dans `/content`, puis relance le build.
+> Fichier généré par `node build.mjs` le 15/12/2026 16:31:16. Ne pas modifier à la main : corrige le contenu dans `/content`, puis relance le build.
 
 | Élément | Nombre |
 |---|---|
-| Placeholders `[À COMPLÉTER]` / `[À RÉDIGER]` | 96 |
-| Faits à confirmer | 24 |
+| Placeholders `[À COMPLÉTER]` / `[À RÉDIGER]` | 69 |
+| Faits à confirmer | 23 |
 | Preuves manquantes (captures, schémas) | 24 |
 | Documents manquants | 5 |
 | Alertes de couverture des compétences | 0 |
@@ -16,7 +16,7 @@
 |---|---|
 | B1.1 Gérer le patrimoine informatique | 3 |
 | B1.2 Répondre aux incidents et aux demandes d'assistance et d'évolution | 3 |
-| B1.3 Développer la présence en ligne de l'organisation | 3 |
+| B1.3 Développer la présence en ligne de l'organisation | 4 |
 | B1.4 Travailler en mode projet | 3 |
 | B1.5 Mettre à disposition des utilisateurs un service informatique | 5 |
 | B1.6 Organiser son développement professionnel | 2 |
@@ -46,6 +46,10 @@
 
 - [ ] `retenir` : Les trois leçons de la conclusion sont une proposition : à reformuler avec tes mots.
 
+**Placeholders**
+
+- [ ] `slides[4].incident` : [À COMPLÉTER : un incident résolu, raconté en une ligne]
+
 ## `content/profil.json`
 
 **Faits à confirmer**
@@ -58,9 +62,9 @@
 
 **Faits à confirmer**
 
-- [ ] `cadre` : Vizir est-il une micro-entreprise déclarée (SIRET) ou un projet ?
 - [ ] `categorie` : Catégorie à utiliser dans le tableau de synthèse : à valider avec le formateur.
 - [ ] `periode` : Dates de la prestation à compléter.
+- [ ] `livrables` : Le site est en ligne : renseigner son URL.
 
 **Placeholders**
 
@@ -99,36 +103,24 @@
 
 **Faits à confirmer**
 
-- [ ] `equipe.role_kerem` : Préciser la répartition exacte des tâches entre les deux membres du binôme.
-- [ ] `repartition` : Remplir le tableau de répartition (qui a fait quoi).
-- [ ] `contribution_perso` : Lister mes tâches techniques personnelles.
+- [ ] `periode` : Dates précises (12/03 → 26/06/2026) à vérifier sur un document.
+- [ ] `incidents` : Incidents tirés de mon CR du 23/04/2026 : compléter le message exact et la démarche.
 
 **Placeholders**
 
-- [ ] `contribution_perso[1]` : [À COMPLÉTER : tâches techniques que j'ai réalisées moi-même (ex. AD, GPO, BitLocker, GLPI, RustDesk)]
-- [ ] `contribution_perso[2]` : [À COMPLÉTER : parties du dossier écrites par moi (étude comparative, budget, schéma)]
-- [ ] `repartition[0].kerem` : [À COMPLÉTER]
-- [ ] `repartition[0].binome` : [À COMPLÉTER]
-- [ ] `repartition[1].kerem` : [À COMPLÉTER]
-- [ ] `repartition[1].binome` : [À COMPLÉTER]
-- [ ] `repartition[2].kerem` : [À COMPLÉTER]
-- [ ] `repartition[2].binome` : [À COMPLÉTER]
-- [ ] `repartition[3].kerem` : [À COMPLÉTER]
-- [ ] `repartition[3].binome` : [À COMPLÉTER]
-- [ ] `repartition[4].kerem` : [À COMPLÉTER]
-- [ ] `repartition[4].binome` : [À COMPLÉTER]
-- [ ] `repartition[5].kerem` : [À COMPLÉTER]
-- [ ] `repartition[5].binome` : [À COMPLÉTER]
-- [ ] `repartition[6].kerem` : [À COMPLÉTER]
-- [ ] `repartition[6].binome` : [À COMPLÉTER]
+- [ ] `incidents[0].diagnostic` : [À COMPLÉTER : message exact et démarche]
+- [ ] `incidents[1].symptome` : [À COMPLÉTER : comportement observé dans GLPI]
+- [ ] `incidents[1].diagnostic` : [À COMPLÉTER : comment le problème a été repéré]
+- [ ] `incidents[1].verification` : [À COMPLÉTER]
+- [ ] `tests[4]` : [À COMPLÉTER : cycle complet d'un ticket GLPI]
 
 **Preuves attendues**
 
-- [ ] src/img/projects/parcus-ou-ad.webp : Arborescence des OU dans Active Directory.
-- [ ] src/img/projects/parcus-gpo-bitlocker.webp : GPO de chiffrement BitLocker.
-- [ ] src/img/projects/parcus-cles-bitlocker-ad.webp : Clés de récupération BitLocker dans l'AD.
+- [ ] src/img/projects/parcus-ufw-status.webp : Règles UFW de SRV-LINUX-01 (refus par défaut, ports ouverts).
+- [ ] src/img/projects/parcus-glpi-ldaps.webp : Annuaire LDAPS configuré dans GLPI.
 - [ ] src/img/projects/parcus-inventaire-glpi.webp : Inventaire GLPI alimenté par l'agent.
 - [ ] src/img/projects/parcus-ticket-glpi.webp : Ticket traité dans le helpdesk GLPI.
+- [ ] src/img/projects/parcus-rustdesk.webp : Session RustDesk vers un poste du domaine via le serveur interne.
 - [ ] src/img/projects/parcus-gantt.webp : Diagramme de Gantt du projet.
 
 **Documents attendus**
@@ -140,7 +132,6 @@
 **Faits à confirmer**
 
 - [ ] `contribution_perso` : Préciser ma part dans les éléments partagés entre les sites.
-- [ ] `equipe.membres` : Les noms des camarades peuvent-ils apparaître en ligne ? Si oui, passer afficher_noms à true.
 - [ ] `periode` : Date de fin du projet à compléter.
 
 **Placeholders**
@@ -204,41 +195,21 @@
 
 **Faits à confirmer**
 
-- [ ] `periode` : Date de fin du stage à confirmer.
-- [ ] `competences` : Compétences provisoires, à confirmer en fin de stage.
-
-**Placeholders**
-
-- [ ] `periode.fin` : [À COMPLÉTER : date de fin]
-- [ ] `existant` : [À COMPLÉTER : état du réseau à mon arrivée (box, équipements, câblage)]
-- [ ] `contribution_perso[0]` : [À COMPLÉTER au fil du stage]
-- [ ] `environnement[0]` : [À COMPLÉTER : matériel retenu]
-- [ ] `architecture.plan_adressage[0].vlan` : [À COMPLÉTER]
-- [ ] `architecture.plan_adressage[0].reseau` : [À COMPLÉTER]
-- [ ] `architecture.plan_adressage[1].vlan` : [À COMPLÉTER]
-- [ ] `architecture.plan_adressage[1].reseau` : [À COMPLÉTER]
-- [ ] `architecture.plan_adressage[2].vlan` : [À COMPLÉTER]
-- [ ] `architecture.plan_adressage[2].reseau` : [À COMPLÉTER]
-- [ ] `materiel[0]` : [À COMPLÉTER : switches]
-- [ ] `materiel[1]` : [À COMPLÉTER : bornes Wi-Fi]
-- [ ] `materiel[2]` : [À COMPLÉTER : routeur ou firewall]
-- [ ] `materiel[3]` : [À COMPLÉTER : caisses et caisses automatiques]
-- [ ] `tests[0]` : [À COMPLÉTER : isolement du Wi-Fi clients, couverture Wi-Fi, fonctionnement des caisses et du paiement]
-- [ ] `bilan` : [À COMPLÉTER en fin de stage]
-- [ ] `documentation` : [À COMPLÉTER : dossier d'exploitation remis au gérant]
+- [ ] `materiel` : Matériel prévisionnel : remplacer par le matériel réellement installé.
+- [ ] `architecture` : Plan d'adressage prévisionnel.
+- [ ] `bilan` : Bilan provisoire, à réécrire en fin de stage.
+- [ ] `competences` : Compétences visées, à confirmer en fin de stage.
+- [ ] `existant` : Existant décrit de façon générique : à vérifier sur place.
 
 **Preuves attendues**
 
-- [ ] src/img/projects/cote-a-cote-architecture.webp : Architecture cible du réseau du restaurant.
+- [ ] src/img/projects/cote-a-cote-architecture.webp : Architecture cible (prévisionnelle) du réseau du restaurant.
 - [ ] src/img/projects/cote-a-cote-vlan.webp : Configuration des VLAN.
 
 ## `content/realisations/stage-netz.json`
 
 **Faits à confirmer**
 
-- [ ] `periode` : Dates du tableau de synthèse (13/04/2026 → 30/06/2026). Une autre note indiquait 2025 : vérifier sur la convention.
-- [ ] `missions.4` : App SAV : ne pas affirmer qu'elle est en production. Préciser son statut réel.
-- [ ] `competences.B1.3` : B1.3 n'est retenue que si l'app SAV est confirmée.
 - [ ] `contribution_perso` : Vérifier que j'ai bien réalisé seul le réseau du commerce ou préciser la part du tuteur.
 
 **Placeholders**
@@ -267,6 +238,7 @@
 **Faits à confirmer**
 
 - [ ] `Assistants IA pour la documentation et le développement`
+- [ ] `BitLocker` : Sur PARCUS, BitLocker a été réalisé par Arthur (appui de ma part) : niveau à confirmer.
 
 ## `content/veille.json`
 

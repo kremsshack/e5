@@ -7,7 +7,11 @@
   "resume": "Trois sites reliés par VPN IPsec, un AD répliqué entre sites, DHCP Failover et des partages SMB chiffrés. Je suis responsable du site de Colmar.",
   "categorie": "formation",
   "cadre": "Atelier de professionnalisation 3 (AP3), 2e année",
-  "periode": { "debut": "09/2026", "fin": "[À COMPLÉTER : date de fin]", "statut": "en_cours" },
+  "periode": {
+    "debut": "09/2026",
+    "fin": "[À COMPLÉTER : date de fin]",
+    "statut": "en_cours"
+  },
   "contexte": "Projet de 2e année mené à trois, un site par étudiant : Strasbourg, Mulhouse et Colmar. Chaque site a son infrastructure, et l'ensemble forme un seul système d'information. Un premier oral a eu lieu le 22/10/2026.",
   "besoin": "Les trois sites doivent partager un même annuaire, rester opérationnels si un lien ou un serveur tombe, et échanger des données de façon chiffrée.",
   "objectifs": [
@@ -19,8 +23,11 @@
   ],
   "equipe": {
     "taille": 3,
-    "membres": ["Mohamed Hammouti (Strasbourg)", "Faical Malagouene (Mulhouse)"],
-    "afficher_noms": false,
+    "membres": [
+      "Mohammed (site de Strasbourg)",
+      "Fayçal (site de Mulhouse)"
+    ],
+    "afficher_noms": true,
     "libelle_anonyme": "2 camarades (sites de Strasbourg et de Mulhouse)",
     "role_kerem": "Responsable du site de Colmar"
   },
@@ -31,22 +38,77 @@
     "[À COMPLÉTER : ma part dans les éléments partagés (VPN IPsec, réplication AD, DHCP Failover)]"
   ],
   "repartition": [
-    { "tache": "Site de Strasbourg", "kerem": "", "binome": "Camarade 1" },
-    { "tache": "Site de Mulhouse", "kerem": "", "binome": "Camarade 2" },
-    { "tache": "Site de Colmar", "kerem": "Oui", "binome": "" },
-    { "tache": "VPN IPsec, réplication AD, DHCP Failover", "kerem": "[À COMPLÉTER]", "binome": "[À COMPLÉTER]" }
+    {
+      "tache": "Site de Strasbourg",
+      "kerem": "",
+      "binome": "Camarade 1"
+    },
+    {
+      "tache": "Site de Mulhouse",
+      "kerem": "",
+      "binome": "Camarade 2"
+    },
+    {
+      "tache": "Site de Colmar",
+      "kerem": "Oui",
+      "binome": ""
+    },
+    {
+      "tache": "VPN IPsec, réplication AD, DHCP Failover",
+      "kerem": "[À COMPLÉTER]",
+      "binome": "[À COMPLÉTER]"
+    }
   ],
-  "environnement": ["VMware Workstation", "Windows Server 2025 (GUI et Core)", "Windows 10 / 11", "pfSense", "VMnet2 en Host-Only (lab)"],
-  "technologies": ["AD DS", "Réplication inter-sites", "DHCP Failover", "DNS", "VPN IPsec", "DFS/DFSR", "RAID", "NTP", "SMB chiffré", "NTFS/ACL", "GPO"],
+  "environnement": [
+    "VMware Workstation",
+    "Windows Server 2025 (GUI et Core)",
+    "Windows 10 / 11",
+    "pfSense",
+    "VMnet2 en Host-Only (lab)"
+  ],
+  "technologies": [
+    "AD DS",
+    "Réplication inter-sites",
+    "DHCP Failover",
+    "DNS",
+    "VPN IPsec",
+    "DFS/DFSR",
+    "RAID",
+    "NTP",
+    "SMB chiffré",
+    "NTFS/ACL",
+    "GPO"
+  ],
   "architecture": {
     "schema": "ifide.svg",
     "tableau_serveurs": [
-      { "nom": "COL-SRW01", "os": "Windows Server 2025", "ip": "192.168.100.1", "roles": "Serveur du site de Colmar : volume E: (datas05, ≈ 60,4 Go), partages SMB chiffrés" },
-      { "nom": "Client de test", "os": "Windows 10 / 11", "ip": "192.168.110.11", "roles": "Poste client du lab (VMnet2 Host-Only)" },
-      { "nom": "pfSense (par site)", "os": "pfSense", "ip": "[À COMPLÉTER]", "roles": "Filtrage, VPN IPsec site-à-site" }
+      {
+        "nom": "COL-SRW01",
+        "os": "Windows Server 2025",
+        "ip": "192.168.100.1",
+        "roles": "Serveur du site de Colmar : volume E: (datas05, ≈ 60,4 Go), partages SMB chiffrés"
+      },
+      {
+        "nom": "Client de test",
+        "os": "Windows 10 / 11",
+        "ip": "192.168.110.11",
+        "roles": "Poste client du lab (VMnet2 Host-Only)"
+      },
+      {
+        "nom": "pfSense (par site)",
+        "os": "pfSense",
+        "ip": "[À COMPLÉTER]",
+        "roles": "Filtrage, VPN IPsec site-à-site"
+      }
     ]
   },
-  "arborescence": ["E:\\INTRANET", "E:\\GRP1", "E:\\GRP2", "E:\\TRANSFERT", "E:\\PERSONNELS"],
+  "arborescence": [
+    "E:\\INTRANET",
+    "E:\\GRP1",
+    "E:\\GRP2",
+    "E:\\TRANSFERT",
+    "E:\\PERSONNELS"
+  ],
   "etapes": [
     "Installation de Windows Server Core et des serveurs du site de Colmar.",
     "Intégration au domaine et réplication AD entre les sites.",
@@ -62,7 +124,11 @@
       "titre": "Relation d'approbation cassée entre les contrôleurs de domaine",
       "symptome": "[À COMPLÉTER : message d'erreur exact observé]",
       "diagnostic": "[À COMPLÉTER : démarche suivie]",
-      "commandes": ["dcdiag /v", "repadmin /replsummary", "nltest /sc_verify:<domaine>"],
+      "commandes": [
+        "dcdiag /v",
+        "repadmin /replsummary",
+        "nltest /sc_verify:<domaine>"
+      ],
       "commandes_a_confirmer": true,
       "cause": "[À COMPLÉTER]",
       "solution": "[À COMPLÉTER]",
@@ -72,7 +138,11 @@
       "titre": "Communication réseau entre les sites",
       "symptome": "[À COMPLÉTER]",
       "diagnostic": "[À COMPLÉTER]",
-      "commandes": ["Test-NetConnection <ip-distante> -Port 445", "tracert <ip-distante>", "État du tunnel IPsec dans pfSense (Status > IPsec)"],
+      "commandes": [
+        "Test-NetConnection <ip-distante> -Port 445",
+        "tracert <ip-distante>",
+        "État du tunnel IPsec dans pfSense (Status > IPsec)"
+      ],
       "commandes_a_confirmer": true,
       "cause": "[À COMPLÉTER]",
       "solution": "[À COMPLÉTER]",
@@ -82,7 +152,10 @@
       "titre": "Canal sécurisé AD rompu sur un membre du domaine",
       "symptome": "[À COMPLÉTER]",
       "diagnostic": "[À COMPLÉTER]",
-      "commandes": ["Test-ComputerSecureChannel -Verbose", "Test-ComputerSecureChannel -Repair -Credential <admin>"],
+      "commandes": [
+        "Test-ComputerSecureChannel -Verbose",
+        "Test-ComputerSecureChannel -Repair -Credential <admin>"
+      ],
       "commandes_a_confirmer": true,
       "cause": "[À COMPLÉTER]",
       "solution": "[À COMPLÉTER]",
@@ -92,7 +165,11 @@
       "titre": "Communications LDAP entre sites",
       "symptome": "[À COMPLÉTER]",
       "diagnostic": "[À COMPLÉTER]",
-      "commandes": ["Test-NetConnection <dc> -Port 389", "nltest /dsgetdc:<domaine>", "nslookup -type=SRV _ldap._tcp.<domaine>"],
+      "commandes": [
+        "Test-NetConnection <dc> -Port 389",
+        "nltest /dsgetdc:<domaine>",
+        "nslookup -type=SRV _ldap._tcp.<domaine>"
+      ],
       "commandes_a_confirmer": true,
       "cause": "[À COMPLÉTER]",
       "solution": "[À COMPLÉTER]",
@@ -102,7 +179,11 @@
       "titre": "Connectivité à travers pfSense",
       "symptome": "[À COMPLÉTER]",
       "diagnostic": "[À COMPLÉTER]",
-      "commandes": ["ping <passerelle>", "Diagnostics > Packet Capture (pfSense)", "Status > System Logs > Firewall (pfSense)"],
+      "commandes": [
+        "ping <passerelle>",
+        "Diagnostics > Packet Capture (pfSense)",
+        "Status > System Logs > Firewall (pfSense)"
+      ],
       "commandes_a_confirmer": true,
       "cause": "[À COMPLÉTER]",
       "solution": "[À COMPLÉTER]",
@@ -112,7 +193,11 @@
       "titre": "Héritage des permissions NTFS",
       "symptome": "[À COMPLÉTER]",
       "diagnostic": "[À COMPLÉTER]",
-      "commandes": ["icacls E:\\GRP1", "Get-Acl E:\\GRP1 | Format-List", "Get-SmbShareAccess -Name <partage>"],
+      "commandes": [
+        "icacls E:\\GRP1",
+        "Get-Acl E:\\GRP1 | Format-List",
+        "Get-SmbShareAccess -Name <partage>"
+      ],
       "commandes_a_confirmer": true,
       "cause": "[À COMPLÉTER]",
       "solution": "[À COMPLÉTER]",
@@ -131,28 +216,80 @@
   ],
   "livrables": [],
   "preuves": [
-    { "type": "schema", "fichier": "diagrams/ifide.svg", "legende": "Schéma de synthèse de l'infrastructure multisite.", "ce_que_ca_prouve": "L'organisation des trois sites et des liaisons VPN.", "competence": "B1.1" },
-    { "type": "capture", "fichier": "ifide-pfsense-ipsec.webp", "legende": "Règles pfSense et tunnel VPN IPsec monté.", "ce_que_ca_prouve": "Les liaisons inter-sites sont chiffrées et filtrées.", "competence": "B1.5" },
-    { "type": "capture", "fichier": "ifide-repadmin.webp", "legende": "Sortie de repadmin /replsummary.", "ce_que_ca_prouve": "La réplication AD entre sites fonctionne, sans erreur.", "competence": "B1.2" },
-    { "type": "capture", "fichier": "ifide-dhcp-failover.webp", "legende": "Configuration du DHCP Failover.", "ce_que_ca_prouve": "La continuité du service d'adressage.", "competence": "B1.1" },
-    { "type": "capture", "fichier": "ifide-dfs.webp", "legende": "Espace de noms et réplication DFS.", "ce_que_ca_prouve": "La synchronisation des données entre sites.", "competence": "B1.5" },
-    { "type": "capture", "fichier": "ifide-smb-chiffre.webp", "legende": "Partage SMB avec EncryptData=True.", "ce_que_ca_prouve": "Les données échangées sont chiffrées.", "competence": "B1.1" },
-    { "type": "capture", "fichier": "ifide-acl-ntfs.webp", "legende": "ACL NTFS d'un dossier de groupe.", "ce_que_ca_prouve": "Les habilitations correspondent au besoin de chaque groupe.", "competence": "B1.1" }
+    {
+      "type": "schema",
+      "fichier": "diagrams/ifide.svg",
+      "legende": "Schéma de synthèse de l'infrastructure multisite.",
+      "ce_que_ca_prouve": "L'organisation des trois sites et des liaisons VPN.",
+      "competence": "B1.1"
+    },
+    {
+      "type": "capture",
+      "fichier": "ifide-pfsense-ipsec.webp",
+      "legende": "Règles pfSense et tunnel VPN IPsec monté.",
+      "ce_que_ca_prouve": "Les liaisons inter-sites sont chiffrées et filtrées.",
+      "competence": "B1.5"
+    },
+    {
+      "type": "capture",
+      "fichier": "ifide-repadmin.webp",
+      "legende": "Sortie de repadmin /replsummary.",
+      "ce_que_ca_prouve": "La réplication AD entre sites fonctionne, sans erreur.",
+      "competence": "B1.2"
+    },
+    {
+      "type": "capture",
+      "fichier": "ifide-dhcp-failover.webp",
+      "legende": "Configuration du DHCP Failover.",
+      "ce_que_ca_prouve": "La continuité du service d'adressage.",
+      "competence": "B1.1"
+    },
+    {
+      "type": "capture",
+      "fichier": "ifide-dfs.webp",
+      "legende": "Espace de noms et réplication DFS.",
+      "ce_que_ca_prouve": "La synchronisation des données entre sites.",
+      "competence": "B1.5"
+    },
+    {
+      "type": "capture",
+      "fichier": "ifide-smb-chiffre.webp",
+      "legende": "Partage SMB avec EncryptData=True.",
+      "ce_que_ca_prouve": "Les données échangées sont chiffrées.",
+      "competence": "B1.1"
+    },
+    {
+      "type": "capture",
+      "fichier": "ifide-acl-ntfs.webp",
+      "legende": "ACL NTFS d'un dossier de groupe.",
+      "ce_que_ca_prouve": "Les habilitations correspondent au besoin de chaque groupe.",
+      "competence": "B1.1"
+    }
   ],
   "competences": [
-    { "code": "B1.1", "justification": "J'ai mis en place les habilitations (NTFS, ACL, partages chiffrés) et la continuité de service (DHCP Failover, réplication AD)." },
-    { "code": "B1.2", "justification": "J'ai diagnostiqué et résolu des incidents réseau et système : approbation entre DC, canal sécurisé, LDAP, pfSense." },
-    { "code": "B1.4", "justification": "Nous avons travaillé à trois, avec un site chacun et des parties partagées, puis présenté un premier oral d'étape." },
-    { "code": "B1.5", "justification": "J'ai déployé les services du site de Colmar et vérifié leur intégration avec les autres sites." }
+    {
+      "code": "B1.1",
+      "justification": "J'ai mis en place les habilitations (NTFS, ACL, partages chiffrés) et la continuité de service (DHCP Failover, réplication AD)."
+    },
+    {
+      "code": "B1.2",
+      "justification": "J'ai diagnostiqué et résolu des incidents réseau et système : approbation entre DC, canal sécurisé, LDAP, pfSense."
+    },
+    {
+      "code": "B1.4",
+      "justification": "Nous avons travaillé à trois, avec un site chacun et des parties partagées, puis présenté un premier oral d'étape."
+    },
+    {
+      "code": "B1.5",
+      "justification": "J'ai déployé les services du site de Colmar et vérifié leur intégration avec les autres sites."
+    }
   ],
   "statut_faits": {
     "contribution_perso": "a_confirmer",
-    "equipe.membres": "a_confirmer",
     "periode": "a_confirmer"
   },
   "notes_statut": {
     "contribution_perso": "Préciser ma part dans les éléments partagés entre les sites.",
-    "equipe.membres": "Les noms des camarades peuvent-ils apparaître en ligne ? Si oui, passer afficher_noms à true.",
     "periode": "Date de fin du projet à compléter."
   }
 }

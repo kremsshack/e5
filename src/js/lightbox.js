@@ -13,9 +13,9 @@
   box.setAttribute('aria-labelledby', 'lb-caption');
   box.innerHTML =
     '<div class="lb-bar"><span class="lb-count" data-lb-count></span>' +
-    '<div class="lb-nav"><button type="button" class="lb-btn" data-lb="prev" aria-label="Image précédente">' + ICON('<path d="M15 6l-6 6 6 6"/>') + '</button>' +
-    '<button type="button" class="lb-btn" data-lb="next" aria-label="Image suivante">' + ICON('<path d="M9 6l6 6-6 6"/>') + '</button>' +
-    '<button type="button" class="lb-btn" data-lb="close" aria-label="Fermer">' + ICON('<path d="M6 6l12 12M18 6L6 18"/>') + '</button></div></div>' +
+    '<div class="lb-nav"><button type="button" class="m-icon" data-lb="prev" aria-label="Image précédente">' + ICON('<path d="M15 6l-6 6 6 6"/>') + '</button>' +
+    '<button type="button" class="m-icon" data-lb="next" aria-label="Image suivante">' + ICON('<path d="M9 6l6 6-6 6"/>') + '</button>' +
+    '<button type="button" class="m-icon" data-lb="close" aria-label="Fermer">' + ICON('<path d="M6 6l12 12M18 6L6 18"/>') + '</button></div></div>' +
     '<div class="lb-stage" data-lb-stage></div><p class="lb-caption" id="lb-caption" data-lb-caption></p>';
   document.body.appendChild(box);
 

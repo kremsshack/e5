@@ -18,7 +18,8 @@ import { veillePage } from './templates/veille.mjs';
 import { contactPage, mentionsPage, notFoundPage } from './templates/simple.mjs';
 import { slidesPage } from './templates/slides.mjs';
 import { DIAGRAMS } from './templates/diagrams.mjs';
-import { CATEGORIES, periode as fmtPeriode, href as hrefFn, esc } from './templates/helpers.mjs';
+import { CATEGORIES, periode as fmtPeriode, href as hrefFn, esc, setDev, txt as txtFn } from './templates/helpers.mjs';
+setDev(process.argv.includes('--dev'));
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const SITE = join(ROOT, 'site');
@@ -105,7 +106,7 @@ const matrix = content.realisations.map((r) => ({
   comps: r.competences.map((c) => c.code),
   tbcComps: r._tbcComps,
   path: `realisations/${r.id}.html`,
-  periode: esc(fmtPeriode(r.periode)).replace(PLACEHOLDER_RE, (m) => `<span class="ph">${m}</span>`),
+  periode: txtFn(fmtPeriode(r.periode)),
 }));
 matrix.push({
   id: 'veille',
@@ -168,6 +169,7 @@ for (const r of content.realisations) {
   if (sch && DIAGRAMS[sch]) r._diagramInline = DIAGRAMS[sch].render(r);
   for (const p of r.preuves) {
     if (p.fichier?.startsWith('diagrams/') && DIAGRAMS[p.fichier.slice(9)]) {
+      p._svg = DIAGRAMS[p.fichier.slice(9)].render(r, { slug: `preuve-${p.fichier.slice(9, -4)}` });
       p._src = `assets/img/${p.fichier}`;
       p._w = p.fichier.includes('parcus') ? 780 : 840;
       p._h = p.fichier.includes('parcus') ? 470 : 520;
@@ -277,10 +279,12 @@ await rm(SITE, { recursive: true, force: true });
 await mkdir(SITE, { recursive: true });
 
 const cssSite = await bundle(['tokens.css', 'base.css', 'components.css', 'pages.css', 'print.css'], 'src/css');
-const cssSlides = await bundle(['tokens.css', 'base.css', 'components.css', 'slides.css'], 'src/css');
+const cssSlides = await bundle(['tokens.css', 'base.css', 'components.css', ...(existsSync(join(ROOT, 'src/css/slides.css')) ? ['slides.css'] : [])], 'src/css');
+await out('assets/css/motion.css', await bundle(['motion.css'], 'src/css'));
+await copyDir(join(ROOT, 'src/legal'), join(SITE, 'assets/legal'));
 await out('assets/css/site.css', cssSite);
 await out('assets/css/slides.css', cssSlides);
-await out('assets/js/site.js', await bundle(['theme.js', 'nav.js', 'filters.js', 'lightbox.js', 'dev.js'], 'src/js'));
+await out('assets/js/site.js', await bundle(['motion.js', 'theme.js', 'nav.js', 'filters.js', 'lightbox.js', 'dev.js'], 'src/js'));
 await out('assets/js/slides.js', await bundle(['slides.js'], 'src/js'));
 await copyDir(join(ROOT, 'src/fonts'), join(SITE, 'assets/fonts'));
 await copyDir(join(ROOT, 'src/img/icons'), join(SITE, 'assets/img'));

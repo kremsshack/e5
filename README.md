@@ -27,8 +27,9 @@ content/                 ← TOUT le texte du site (le seul endroit à modifier)
   veille.json            sujet, méthode, sources, articles
   presentation-e5.json   déroulé du diaporama et notes orateur
 templates/               fonctions de rendu (une par type de page) et schémas SVG
-src/css, src/js          styles et scripts (sans dépendance)
-src/fonts                Inter et JetBrains Mono (woff2 auto-hébergées, licence OFL)
+src/css, src/js          styles et scripts (sans dépendance) ; motion.css = animations au défilement
+src/fonts                Gabarito, Onest et JetBrains Mono (woff2 auto-hébergées, licence OFL)
+src/legal                licence MIT et crédits du template Onda (publiés dans site/assets/legal)
 src/img/projects         captures d'écran des preuves (à fournir)
 docs/                    documents PUBLICS (tableau de synthèse, CV, certificats, livrables)
 docs-prives/             documents PRIVÉS, jamais publiés (ignoré par Git)
@@ -37,6 +38,12 @@ tools/                   tableau de synthèse (Python) et QA navigateur (Playwri
 A_COMPLETER.md           généré à chaque build : tout ce qui reste à fournir ou à confirmer
 ANALYSE.md               analyse de départ et direction visuelle
 ```
+
+## Design (V2)
+
+Le design reprend le template **« Onda » de 8B** (licence MIT, `_template/`, non publié) : titres Gabarito extra-gras terminés par un point de couleur, bandes noires et blanches, navigation en pilule, menu plein écran sur mobile. Les animations au défilement sont en CSS (`animation-timeline`). Sans ce support (Firefox, Safari anciens), en mouvement réduit ou sans JavaScript, la page s'affiche dans sa mise en page finale, statique.
+
+**Changer la couleur d'accent :** en haut de `src/css/tokens.css`, remplacez les trois lignes `--accent`, `--accent-ink`, `--accent-text` (les deux variantes violet et cyan y sont notées), puis `node build.mjs`. Les captures de comparaison sont `_qa/accent-violet.png` et `_qa/accent-cyan.png`.
 
 ## Modifier une information
 
@@ -122,7 +129,7 @@ QA automatique (captures dans `_qa/`, à regarder) :
 ```bash
 cd tools/qa
 npm install          # installe playwright-core (outil de test, pas une dépendance du site)
-node qa.mjs          # utilise Microsoft Edge ; QA_CHANNEL=chrome pour Chrome
+node qa.mjs          # captures dans _qa/v2, utilise Microsoft Edge ; QA_CHANNEL=chrome pour Chrome
 ```
 
 ## Déployer sur GitHub Pages

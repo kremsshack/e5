@@ -11,56 +11,90 @@
     "nom": "Netz Informatique",
     "lieu": "Haguenau (67)",
     "activite": "Entreprise de services informatiques (environ 15 salariés)",
-    "tuteur": "Mikail Lekesiz"
+    "tuteur": "Özcan Akinet, responsable commercial (dirigeant : Mikail Lekesiz)"
   },
-  "periode": { "debut": "13/04/2026", "fin": "30/06/2026", "statut": "termine" },
-  "contexte": "Netz Informatique est une entreprise de services informatiques de Haguenau, d'environ 15 salariés, qui intervient auprès de particuliers et d'entreprises. J'y ai effectué mon stage de 1re année.",
+  "periode": {
+    "debut": "13/04/2026",
+    "fin": "26/06/2026",
+    "statut": "termine"
+  },
+  "contexte": "Netz Informatique est une entreprise de services informatiques de Haguenau, d'environ 15 salariés. Elle accompagne des particuliers et des entreprises clientes dans leurs besoins informatiques : site internet, serveurs cloud, logiciels de gestion et logiciels de caisse. J'y ai effectué mon stage de 1re année, en accompagnement des techniciens.",
   "besoin": "Renforcer l'équipe sur le support, les interventions réseau chez les clients et la préparation de matériel.",
   "objectifs": [
     "Traiter des demandes de support de particuliers et d'entreprises.",
     "Configurer des équipements Cisco et sécuriser des serveurs.",
     "Mettre en place le réseau complet d'un commerce client."
   ],
-  "equipe": { "taille": 0, "membres": [], "role_kerem": "Stagiaire technicien, encadré par mon tuteur" },
+  "equipe": {
+    "taille": 0,
+    "membres": [],
+    "role_kerem": "Stagiaire technicien, encadré par mon tuteur"
+  },
   "missions": [
     {
       "titre": "Support utilisateurs et interventions",
       "texte": "Prise en charge de demandes de particuliers et d'entreprises, suivi par ticket et interventions sur le terrain.",
-      "competences": ["B1.2"]
+      "competences": [
+        "B1.2"
+      ]
     },
     {
       "titre": "Équipements Cisco et serveurs",
       "texte": "Configuration de switches et de routeurs Cisco, installation et sécurisation de serveurs, maquettes réseau pour des entreprises clientes.",
-      "competences": ["B1.1", "B1.5"]
+      "competences": [
+        "B1.1",
+        "B1.5"
+      ]
     },
     {
       "titre": "Réseau d'un commerce client",
       "texte": "Firewall, segmentation du Wi-Fi public et du réseau privé par des règles de filtrage, intégration du terminal de paiement et des caisses, câblage, puis mise en service.",
-      "competences": ["B1.1", "B1.5"],
+      "competences": [
+        "B1.1",
+        "B1.5"
+      ],
       "ancre": "commerce"
     },
     {
       "titre": "Poste qui ne démarrait plus (GRUB/UEFI)",
       "texte": "Diagnostic d'un échec de démarrage, puis installation de Windows 11 sur un matériel qui ne remplit pas les prérequis officiels, après analyse des risques et accord du client.",
-      "competences": ["B1.2"],
+      "competences": [
+        "B1.2"
+      ],
       "ancre": "incident-0"
     },
     {
       "titre": "Application SAV",
-      "texte": "Développement pendant le stage d'une application de suivi des réparations : dépôt de demande, devis dynamique et suivi, sous WordPress avec un déploiement sur Vercel. Statut actuel à préciser.",
-      "competences": ["B1.3"],
-      "statut": "a_confirmer"
+      "texte": "Développement pendant le stage d'une application de suivi des réparations : dépôt de demande, devis dynamique et suivi des interventions, sous WordPress avec un déploiement sur Vercel. L'application a été utilisée par des clients de Netz.",
+      "competences": [
+        "B1.3"
+      ]
     }
   ],
   "contribution_perso": [
     "J'ai mis en place le réseau du commerce client : filtrage, segmentation du Wi-Fi public et du réseau privé, intégration des caisses et du terminal de paiement, câblage et mise en service.",
     "J'ai mené le diagnostic du poste qui ne démarrait plus et documenté la procédure d'installation retenue.",
-    "J'ai développé l'application SAV pendant le stage."
+    "J'ai développé l'application SAV, utilisée par des clients de Netz."
   ],
   "repartition": [],
-  "environnement": ["Équipements Cisco (switches, routeurs)", "Firewall du commerce client [À COMPLÉTER : modèle]", "Postes Windows 11, serveurs clients"],
-  "technologies": ["Cisco IOS", "Firewall", "Segmentation Wi-Fi", "UEFI / GRUB", "Windows 11", "WordPress", "Vercel"],
-  "architecture": { "schema": "", "tableau_serveurs": [] },
+  "environnement": [
+    "Équipements Cisco (switches, routeurs)",
+    "Firewall du commerce client [À COMPLÉTER : modèle]",
+    "Postes Windows 11, serveurs clients"
+  ],
+  "technologies": [
+    "Cisco IOS",
+    "Firewall",
+    "Segmentation Wi-Fi",
+    "UEFI / GRUB",
+    "Windows 11",
+    "WordPress",
+    "Vercel"
+  ],
+  "architecture": {
+    "schema": "",
+    "tableau_serveurs": []
+  },
   "etapes": [
     "Commerce client : relevé du besoin (caisses, terminal de paiement, Wi-Fi clients).",
     "Commerce client : choix de la segmentation et des règles de filtrage.",
@@ -85,34 +119,68 @@
   ],
   "resultats": [
     "Réseau du commerce mis en service, avec un Wi-Fi public isolé du réseau des caisses.",
-    "Poste du client remis en service, avec une procédure documentée."
+    "Poste du client remis en service, avec une procédure documentée.",
+    "Application SAV en ligne, utilisée par des clients de Netz."
   ],
   "bilan": "[À COMPLÉTER : ce que ce stage m'a apporté, en 3 ou 4 phrases]",
   "livrables": [
-    { "titre": "Attestation de stage", "fichier": "", "type": "sur_demande" },
-    { "titre": "Rapport de stage", "fichier": "docs/rapport-stage-netz.pdf", "type": "document" }
+    {
+      "titre": "Attestation de stage",
+      "fichier": "",
+      "type": "sur_demande"
+    },
+    {
+      "titre": "Rapport de stage",
+      "fichier": "docs/rapport-stage-netz.pdf",
+      "type": "document"
+    }
   ],
   "preuves": [
-    { "type": "schema", "fichier": "netz-reseau-commerce.webp", "legende": "Schéma du réseau du commerce client (anonymisé).", "ce_que_ca_prouve": "La séparation entre le Wi-Fi public, le réseau interne et le réseau de paiement.", "competence": "B1.1" },
-    { "type": "capture", "fichier": "netz-procedure-grub-uefi.webp", "legende": "Procédure documentée du diagnostic GRUB/UEFI.", "ce_que_ca_prouve": "Une démarche de diagnostic suivie et une procédure réutilisable.", "competence": "B1.2" },
-    { "type": "capture", "fichier": "netz-app-sav.webp", "legende": "Application SAV : dépôt d'une demande de réparation.", "ce_que_ca_prouve": "Une application web développée pendant le stage.", "competence": "B1.3" }
+    {
+      "type": "schema",
+      "fichier": "netz-reseau-commerce.webp",
+      "legende": "Schéma du réseau du commerce client (anonymisé).",
+      "ce_que_ca_prouve": "La séparation entre le Wi-Fi public, le réseau interne et le réseau de paiement.",
+      "competence": "B1.1"
+    },
+    {
+      "type": "capture",
+      "fichier": "netz-procedure-grub-uefi.webp",
+      "legende": "Procédure documentée du diagnostic GRUB/UEFI.",
+      "ce_que_ca_prouve": "Une démarche de diagnostic suivie et une procédure réutilisable.",
+      "competence": "B1.2"
+    },
+    {
+      "type": "capture",
+      "fichier": "netz-app-sav.webp",
+      "legende": "Application SAV : dépôt d'une demande de réparation.",
+      "ce_que_ca_prouve": "Un service en ligne développé pendant le stage et utilisé par des clients.",
+      "competence": "B1.3"
+    }
   ],
   "competences": [
-    { "code": "B1.1", "justification": "J'ai mis en place le réseau segmenté d'un commerce et sécurisé des serveurs : habilitations, cloisonnement et recensement du matériel." },
-    { "code": "B1.2", "justification": "J'ai traité des demandes de support, dont le diagnostic complet d'un poste qui ne démarrait plus." },
-    { "code": "B1.3", "justification": "J'ai développé une application SAV pour l'entreprise pendant le stage (statut à préciser).", "a_confirmer": true },
-    { "code": "B1.5", "justification": "J'ai mis en service le réseau du commerce et accompagné le client dans son utilisation." }
+    {
+      "code": "B1.1",
+      "justification": "J'ai mis en place le réseau segmenté d'un commerce et sécurisé des serveurs : habilitations, cloisonnement et recensement du matériel."
+    },
+    {
+      "code": "B1.2",
+      "justification": "J'ai traité des demandes de support, dont le diagnostic complet d'un poste qui ne démarrait plus."
+    },
+    {
+      "code": "B1.3",
+      "justification": "J'ai développé et mis en ligne une application SAV utilisée par des clients de Netz pour déposer et suivre leurs demandes de réparation."
+    },
+    {
+      "code": "B1.5",
+      "justification": "J'ai mis en service le réseau du commerce et accompagné le client dans son utilisation."
+    }
   ],
   "statut_faits": {
-    "periode": "a_confirmer",
-    "missions.4": "a_confirmer",
-    "competences.B1.3": "a_confirmer",
     "contribution_perso": "a_confirmer"
   },
   "notes_statut": {
-    "periode": "Dates du tableau de synthèse (13/04/2026 → 30/06/2026). Une autre note indiquait 2025 : vérifier sur la convention.",
-    "missions.4": "App SAV : ne pas affirmer qu'elle est en production. Préciser son statut réel.",
-    "competences.B1.3": "B1.3 n'est retenue que si l'app SAV est confirmée.",
     "contribution_perso": "Vérifier que j'ai bien réalisé seul le réseau du commerce ou préciser la part du tuteur."
-  }
+  },
+  "periode_detail": "6 semaines en alternance avec l'école (semaines 16, 18, 20, 22, 24 et 26), selon la convention de stage."
 }

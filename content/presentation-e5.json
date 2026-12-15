@@ -1,32 +1,73 @@
 {
-  "_aide": "Déroulé du diaporama E5. 'duree' en secondes. 'type' choisit le gabarit de la slide ; les données viennent des fichiers de contenu (aucune double saisie). 'notes' = phrases d'appui pour l'oral, pas un texte à lire.",
+  "_aide": "Déroulé du diaporama E5. 'duree' en secondes. Les champs courts (une phrase de 15 mots au maximum) sont écrits pour les slides : jamais de troncature. 'notes' = phrases d'appui pour l'oral, pas un texte à lire.",
   "objectif_secondes": 600,
   "slides": [
     {
       "type": "titre",
       "duree": 20,
+      "sous_titre": "Épreuve E5 : support et mise à disposition de services informatiques",
       "notes": [
         "Bonjour. Je m'appelle Kerem Yilmaz, je suis en 2e année de BTS SIO option SISR à SUP-FORMATION.",
         "Je vais vous présenter en dix minutes mon parcours et les réalisations qui couvrent les six compétences du bloc 1.",
-        "Tout ce que je montre est accessible dans mon portfolio : je pourrai y revenir pendant vos questions."
+        "Le schéma à droite relie mes réalisations aux six compétences : on va le parcourir."
       ]
     },
     {
       "type": "parcours",
       "duree": 60,
+      "titre": "Mon parcours",
+      "etapes": [
+        {
+          "date": "2025",
+          "label": "Bac général, maths et physique-chimie",
+          "etat": "passe"
+        },
+        {
+          "date": "09/2025",
+          "label": "BTS SIO option SISR",
+          "etat": "en_cours"
+        },
+        {
+          "date": "04/2026",
+          "label": "Stage Netz Informatique",
+          "etat": "passe"
+        },
+        {
+          "date": "09/2026",
+          "label": "AP3 IFIDE, site de Colmar",
+          "etat": "en_cours"
+        },
+        {
+          "date": "12/2026",
+          "label": "Stage restaurant Côte à Côte",
+          "etat": "en_cours"
+        },
+        {
+          "date": "09/2027",
+          "label": "BUT R&T Cybersécurité, IUT de Colmar",
+          "etat": "objectif"
+        },
+        {
+          "date": "Ensuite",
+          "label": "École d'ingénieurs",
+          "etat": "objectif"
+        }
+      ],
+      "projet_court": "Administrateur systèmes et réseaux, puis ingénieur cybersécurité ou architecte d'infrastructures.",
       "notes": [
         "Bac général en 2025, spécialités maths et physique-chimie, puis le BTS SIO SISR depuis septembre 2025.",
-        "Stage de 1re année chez Netz Informatique à Haguenau, et stage de 2e année en cours au restaurant Côte à Côte.",
+        "Stage de 1re année chez Netz Informatique à Haguenau, et stage de 2e année en cours au restaurant Côte à Côte. Pas d'alternance.",
         "Mon objectif : le BUT R&T parcours Cybersécurité à Colmar en alternance, puis une école d'ingénieurs.",
-        "Les certifications à droite sont des objectifs : seule la FCA est en préparation."
+        "Les certifications visées sont des objectifs : seule la FCA est en préparation."
       ]
     },
     {
       "type": "matrice",
       "duree": 60,
+      "titre": "Les six compétences, couvertes",
       "notes": [
         "Voici la vue d'ensemble : chaque ligne est une réalisation, chaque colonne une compétence.",
-        "Les six compétences sont couvertes, et chacune par au moins deux réalisations.",
+        "Les six compétences sont couvertes, chacune par au moins deux réalisations.",
         "Le document officiel reste le tableau de synthèse .xlsx déposé avec le dossier."
       ]
     },
@@ -34,59 +75,131 @@
       "type": "projet",
       "realisation": "ap2-parcus",
       "duree": 105,
+      "besoin": "SI externalisé, SLA inadaptés, RGPD article 32 non respecté, aucune visibilité sur le parc.",
+      "role": "Chef de projet du binôme",
+      "contribution": [
+        "Organisation, répartition des briques et coordination du binôme.",
+        "SRV-LINUX-01 : Ubuntu 24.04, Apache, MariaDB, PHP, UFW, fail2ban.",
+        "GLPI 10 intégré à l'AD en LDAPS, import des utilisateurs.",
+        "MSI et configuration de l'agent GLPI, déployé par GPO par Arthur.",
+        "RustDesk auto-hébergé, terminé et testé avant la démonstration."
+      ],
+      "binome": "Arthur : Windows Server 2025, AD, GPO et BitLocker.",
+      "incident": "LDAP refusé par Windows Server 2025 : passage en LDAPS avec un certificat AD CS.",
+      "perimetre": "83 postes prévus, validé sur un poste de test en maquette.",
       "notes": [
         "Le besoin : un SI 100 % externalisé, des SLA inadaptés, une non-conformité RGPD article 32 et aucune visibilité sur le parc.",
-        "L'architecture : un serveur Windows pour l'AD, le DNS, le DHCP et les GPO, un serveur Ubuntu pour GLPI et RustDesk.",
-        "Mon rôle : chef de projet. Je détaille ma contribution personnelle [à préciser avant l'oral].",
-        "Le résultat : 10 750 € HT en interne contre 16 524 € TTC chez le prestataire, et 17,5/20 en évaluation par les pairs."
+        "Mon rôle : chef de projet. J'ai organisé le travail et réparti les briques entre Arthur et moi.",
+        "Ma partie technique : le serveur Ubuntu sécurisé, GLPI 10 et son intégration à l'AD en LDAPS, le MSI de l'agent GLPI, et RustDesk.",
+        "Arthur a fait Windows Server 2025, l'AD, les GPO et BitLocker : je le dis clairement.",
+        "Incident : Windows Server 2025 exige la signature LDAP, la liaison était refusée. On est passés en LDAPS avec un certificat AD CS.",
+        "Résultat : 10 750 € HT en interne contre 16 524 € TTC chez le prestataire, 17,5/20 en évaluation par les pairs. 83 postes prévus, validé sur un poste de test en maquette."
       ]
     },
     {
       "type": "projet",
       "realisation": "ap3-ifide",
       "duree": 105,
+      "besoin": "Trois sites, un annuaire commun, des liaisons chiffrées et un service qui résiste aux pannes.",
+      "role": "Responsable du site de Colmar",
+      "contribution": [
+        "Windows Server Core et serveurs du site de Colmar.",
+        "Volume E: « datas05 » et arborescence des partages sur COL-SRW01.",
+        "Partages SMB chiffrés (EncryptData=True), permissions NTFS et ACL."
+      ],
+      "binome": "Mohammed (Strasbourg) et Fayçal (Mulhouse) : un site chacun.",
+      "incident": "[À COMPLÉTER : un incident résolu, raconté en une ligne]",
+      "perimetre": "Premier oral passé le 22/10/2026, projet en cours.",
       "notes": [
-        "Trois sites, un par étudiant : je suis responsable de Colmar.",
+        "Trois sites, un par étudiant : Mohammed à Strasbourg, Fayçal à Mulhouse, moi à Colmar.",
         "Le socle commun : AD répliqué entre sites, DHCP Failover, VPN IPsec via pfSense.",
         "Sur mon site : Windows Server Core, volume E:, partages SMB chiffrés avec EncryptData, droits NTFS.",
-        "Raconter UN incident de bout en bout : symptôme, diagnostic, commandes, cause, solution, vérification [à choisir et à préparer avec les vraies sorties]."
+        "Raconter UN incident de bout en bout : symptôme, diagnostic, commandes, cause, solution, vérification [à préparer avec les vraies sorties]."
       ]
     },
     {
       "type": "projet",
       "realisation": "stage-netz",
       "duree": 75,
+      "besoin": "Renforcer l'équipe : support, interventions réseau chez les clients, préparation de matériel.",
+      "role": "Stagiaire technicien",
+      "contribution": [
+        "Réseau d'un commerce : Wi-Fi public isolé des caisses et du paiement.",
+        "Poste en panne GRUB/UEFI : diagnostic, risques expliqués, accord du client.",
+        "Application SAV en ligne, utilisée par des clients de Netz."
+      ],
+      "binome": "Tuteur : Özcan Akinet, responsable commercial.",
+      "incident": "Windows 11 hors prérequis TPM et Secure Boot : choix du client, risques documentés.",
+      "perimetre": "6 semaines en alternance avec l'école, du 13/04 au 26/06/2026.",
+      "segments": [
+        {
+          "nom": "Wi-Fi public",
+          "detail": "Clients du commerce, isolé par le firewall"
+        },
+        {
+          "nom": "Réseau privé",
+          "detail": "Postes et équipements du commerce"
+        },
+        {
+          "nom": "Caisses et paiement",
+          "detail": "Terminal de paiement et caisses"
+        }
+      ],
       "notes": [
-        "Netz Informatique : environ 15 salariés, support pour particuliers et entreprises.",
+        "Netz Informatique : environ 15 salariés à Haguenau. Tuteur : Özcan Akinet, responsable commercial ; le dirigeant est Mikail Lekesiz.",
+        "Le stage : 6 semaines en alternance avec l'école, du 13 avril au 26 juin 2026.",
         "Mission phare : le réseau d'un commerce, avec un Wi-Fi public isolé du réseau des caisses et du paiement.",
         "Le poste qui ne démarrait plus : diagnostic, puis Windows 11 hors prérequis. J'insiste sur l'analyse des risques et l'accord du client.",
-        "Si le jury demande : pas de TPM, donc pas de BitLocker adossé au TPM, et des mises à jour non garanties par Microsoft."
+        "L'application SAV a été utilisée par des clients de Netz : c'est ma preuve pour B1.3."
       ]
     },
     {
       "type": "projet",
       "realisation": "stage-cote-a-cote",
       "duree": 45,
+      "besoin": "Caisses, paiement, Wi-Fi clients : trois réseaux isolés et tout l'établissement couvert.",
+      "role": "Stagiaire, en charge de l'infrastructure réseau",
+      "contribution": [
+        "Existant : une seule box, aucun cloisonnement, Wi-Fi partagé.",
+        "Cible : 4 VLAN pour l'administration, les caisses, le réseau interne et les clients.",
+        "Pare-feu pfSense, switch PoE, deux bornes Wi-Fi 6, puis tests et dossier d'exploitation."
+      ],
+      "binome": "Tuteur : Arif Yilmaz, gérant.",
+      "incident": "",
+      "perimetre": "Stage du 21/12/2026 au 26/02/2027, en cours.",
       "notes": [
-        "Stage en cours depuis le 21 décembre 2026.",
-        "Le besoin : caisses dont des caisses automatiques, couverture Wi-Fi complète, et trois segments isolés.",
+        "Stage du 21 décembre 2026 au 26 février 2027, au restaurant Côte à Côte. Tuteur : Arif Yilmaz, le gérant.",
+        "L'existant : une seule box, tout branché dessus, aucun cloisonnement, un Wi-Fi partagé entre clients et personnel.",
+        "La cible : 4 VLAN, administration, caisses et paiement, réseau interne, Wi-Fi clients isolé.",
+        "Matériel prévu : pfSense sur Netgate 2100, switch Cisco PoE, deux bornes Wi-Fi 6. À confirmer selon ce qui est réellement installé.",
         "Annoncer honnêtement l'avancement à la date de l'épreuve [à mettre à jour]."
-      ]
+      ],
+      "contribution_titre": "Ma mission"
     },
     {
       "type": "duo",
-      "realisations": ["ap1-aquafix", "abv-habitat"],
+      "realisations": [
+        "ap1-aquafix",
+        "abv-habitat"
+      ],
       "titre": "Présence en ligne",
+      "lignes": {
+        "ap1-aquafix": "Entreprise fictive de l'AP1 : site écrit à la main, formulaire PHPMailer en SMTP.",
+        "abv-habitat": "Client réel de ma micro-entreprise Vizir : site natif, Instagram, Google Workspace, Pennylane."
+      },
       "duree": 45,
       "notes": [
         "Aquafix : entreprise fictive de l'AP1, site from scratch avec un formulaire PHPMailer.",
-        "ABV Habitat : un vrai client, dans le cadre de mon activité de prestations : site, Instagram, Google Workspace, Pennylane.",
+        "ABV Habitat : un vrai client, via Vizir, ma micro-entreprise : site en ligne, Instagram, Google Workspace, Pennylane.",
         "Point commun : aucun template, du code que je maîtrise et que je peux expliquer."
       ]
     },
     {
       "type": "devpro",
       "duree": 45,
+      "titre": "Développement professionnel",
+      "veille_court": "L'IA dans l'administration et la sécurité des infrastructures.",
+      "lab_court": "Lab isolé, cibles volontairement vulnérables, cadre éthique et légal.",
       "notes": [
         "Ma veille porte sur l'IA appliquée à l'administration et à la sécurité des infrastructures.",
         "Méthode : sources fiables, tri, lecture, synthèse personnelle, publication sur le portfolio.",

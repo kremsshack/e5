@@ -18,8 +18,9 @@ COLS = {"B1.1": "C", "B1.2": "D", "B1.3": "E", "B1.4": "F", "B1.5": "G", "B1.6":
 # (ligne, intitulé et documents, période, compétences)
 ROWS = {
     # Réalisations en cours de formation (lignes 9 à 18)
-    9: ("Projet PARCUS – Atelier Projet 2 (AP2)\n"
-        "Internalisation du SI d'une société de gestion de stationnement (83 collaborateurs) : AD DS, GPO, BitLocker, GLPI, RustDesk.\n"
+    9: ("Projet PARCUS – Atelier Projet 2 (AP2) – chef de projet\n"
+        "Internalisation du SI d'une société de gestion de stationnement (83 postes prévus, maquette). "
+        "Ma partie : serveur Ubuntu sécurisé, GLPI 10 intégré à l'AD en LDAPS, agent GLPI, RustDesk.\n"
         "Documents : dossier technique, schéma réseau, Gantt, budget, matrices de scoring.",
         "12/03/26\nau\n26/06/26", ["B1.1", "B1.2", "B1.4", "B1.5"]),
     10: ("Projet Aquafix – Atelier Projet 1 (AP1)\n"
@@ -30,21 +31,21 @@ ROWS = {
          "Site statique généré à partir de données (Node.js), accessible, utilisable hors ligne.",
          "09/25\nau\n06/27", ["B1.3", "B1.6"]),
     12: ("Projet IFIDE – Atelier Projet 3 (AP3)\n"
-         "Infrastructure multisite (site de Colmar) : AD inter-sites, DHCP Failover, VPN IPsec pfSense, SMB chiffré, NTFS.",
+         "Groupe de 3, responsable du site de Colmar. Infrastructure multisite : AD inter-sites, DHCP Failover, VPN IPsec pfSense, SMB chiffré, NTFS.",
          "09/26\nau\n../..", ["B1.1", "B1.2", "B1.4", "B1.5"]),
     13: ("Veille technologique et certifications\n"
          "IA appliquée à l'administration et à la sécurité des infrastructures. AI Literacy, Cisco Intro to Cybersecurity.",
          "09/25\nau\n06/27", ["B1.6"]),
-    14: ("ABV Habitat (prestation, catégorie à valider)\n"
+    14: ("ABV Habitat – client de ma micro-entreprise Vizir (catégorie à valider)\n"
          "Site vitrine, Instagram, Google Workspace, Pennylane.",
          "../..\nau\n../..", ["B1.3", "B1.5"]),
     # Milieu professionnel, 1re année (lignes 20 à 26)
     20: ("Stage Netz Informatique – Support et réseau\n"
          "Support utilisateurs, switches et routeurs Cisco, sécurisation de serveurs, réseau segmenté d'un commerce client, diagnostic GRUB/UEFI.",
-         "13/04/26\nau\n30/06/26", ["B1.1", "B1.2", "B1.5"]),
-    21: ("Stage Netz Informatique – Application SAV (statut à préciser)\n"
-         "Application de suivi des réparations développée pendant le stage (WordPress, Vercel).",
-         "13/04/26\nau\n30/06/26", ["B1.3"]),
+         "13/04/26\nau\n26/06/26", ["B1.1", "B1.2", "B1.5"]),
+    21: ("Stage Netz Informatique – Application SAV\n"
+         "Application de suivi des réparations (WordPress, Vercel), utilisée par des clients de Netz.",
+         "13/04/26\nau\n26/06/26", ["B1.3"]),
     # Milieu professionnel, 2e année (lignes 28 à 34)
     28: ("Stage restaurant Côte à Côte (KEREM Y.)\n"
          "Infrastructure réseau segmentée : caisses et paiement, réseau interne, Wi-Fi clients isolé.",

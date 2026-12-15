@@ -7,3 +7,7 @@ node_modules/
 .claude/
 PROMPT_CLAUDE_CODE_Portfolio_E5.md
 tools/qa/node_modules/
+_template/
+_sources/
+PROMPT_V2_Claude_Code.md
+PROMPT_V3_Claude_Code.md
